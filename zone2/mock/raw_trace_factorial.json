@@ -1,0 +1,32 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "factorial", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "", "int main() {", "    int n, i;", "    int fact = 1;", "", "    scanf(\"%d\", &n);", "", "    for (i = 1; i <= n; i++) {", "        fact = fact * i;", "    }", "", "    printf(\"%d\", fact);", "    return 0;", "}"]},
+ "stdin": "5",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "sym_factorial.json",
+ "symbol_table": {"variables": [{"name": "i", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "n", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "fact", "data_type": "int", "scope": "local", "function": "main", "declared_line": 5, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 3}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 3, "function": "main", "call_stack": ["main"], "variables": {"n": "32767", "i": "-25824", "fact": "32767"}, "stdout": ""},
+  {"step": 2, "line": 5, "function": "main", "call_stack": ["main"], "variables": {"n": "32767", "i": "-25824", "fact": "32767"}, "stdout": ""},
+  {"step": 3, "line": 7, "function": "main", "call_stack": ["main"], "variables": {"n": "32767", "i": "-25824", "fact": "1"}, "stdout": ""},
+  {"step": 4, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "-25824", "fact": "1"}, "stdout": ""},
+  {"step": 5, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "1", "fact": "1"}, "stdout": ""},
+  {"step": 6, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "1", "fact": "1"}, "stdout": ""},
+  {"step": 7, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "2", "fact": "1"}, "stdout": ""},
+  {"step": 8, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "2", "fact": "2"}, "stdout": ""},
+  {"step": 9, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "3", "fact": "2"}, "stdout": ""},
+  {"step": 10, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "3", "fact": "6"}, "stdout": ""},
+  {"step": 11, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "4", "fact": "6"}, "stdout": ""},
+  {"step": 12, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "4", "fact": "24"}, "stdout": ""},
+  {"step": 13, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "5", "fact": "24"}, "stdout": ""},
+  {"step": 14, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "5", "fact": "120"}, "stdout": ""},
+  {"step": 15, "line": 13, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "6", "fact": "120"}, "stdout": ""},
+  {"step": 16, "line": 14, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "6", "fact": "120"}, "stdout": "120"},
+  {"step": 17, "line": 15, "function": "main", "call_stack": ["main"], "variables": {"n": "5", "i": "6", "fact": "120"}, "stdout": "120"}
+ ],
+ "stdout_final": "120",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

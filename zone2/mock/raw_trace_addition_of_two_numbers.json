@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "addition_of_two_numbers", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "", "int main() {", "    int a, b, sum;", "    scanf(\"%d %d\", &a, &b);", "    sum = a + b;", "    printf(\"Sum = %d\", sum);", "    return 0;", "}"]},
+ "stdin": "3 4",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "sym_addition_of_two_numbers.json",
+ "symbol_table": {"variables": [{"name": "a", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "b", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "sum", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 3}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 3, "function": "main", "call_stack": ["main"], "variables": {"a": "32767", "b": "-25936", "sum": "32767"}, "stdout": ""},
+  {"step": 2, "line": 5, "function": "main", "call_stack": ["main"], "variables": {"a": "32767", "b": "-25936", "sum": "32767"}, "stdout": ""},
+  {"step": 3, "line": 6, "function": "main", "call_stack": ["main"], "variables": {"a": "3", "b": "4", "sum": "32767"}, "stdout": ""},
+  {"step": 4, "line": 7, "function": "main", "call_stack": ["main"], "variables": {"a": "3", "b": "4", "sum": "7"}, "stdout": ""},
+  {"step": 5, "line": 8, "function": "main", "call_stack": ["main"], "variables": {"a": "3", "b": "4", "sum": "7"}, "stdout": "Sum = 7"},
+  {"step": 6, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"a": "3", "b": "4", "sum": "7"}, "stdout": "Sum = 7"}
+ ],
+ "stdout_final": "Sum = 7",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

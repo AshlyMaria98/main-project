@@ -1,0 +1,1097 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "program_name": "queue_enqueue_dequeue",
+    "language": "C",
+    "source_lines": [
+      "#include <stdio.h>",
+      "#define MAX 5",
+      "",
+      "int queue[MAX];",
+      "int front = 0;",
+      "int rear = -1;",
+      "",
+      "void enqueue(int value) {",
+      "    if (rear == MAX - 1) {",
+      "        printf(\"Queue overflow\\n\");",
+      "        return;",
+      "    }",
+      "    rear++;",
+      "    queue[rear] = value;",
+      "}",
+      "",
+      "int dequeue() {",
+      "    if (front > rear) {",
+      "        printf(\"Queue underflow\\n\");",
+      "        return -1;",
+      "    }",
+      "    int value = queue[front];",
+      "    front++;",
+      "    return value;",
+      "}",
+      "",
+      "int main() {",
+      "    enqueue(10);",
+      "    enqueue(20);",
+      "    printf(\"Dequeued: %d\\n\", dequeue());",
+      "    return 0;",
+      "}"
+    ],
+    "stdin": "",
+    "total_events": 19,
+    "status": "completed",
+    "error_message": null,
+    "variables": [
+      {
+        "name": "queue",
+        "data_type": "int[5]",
+        "scope": "global",
+        "function": null,
+        "declared_line": 4,
+        "variable_id": "global::queue"
+      },
+      {
+        "name": "front",
+        "data_type": "int",
+        "scope": "global",
+        "function": null,
+        "declared_line": 5,
+        "variable_id": "global::front"
+      },
+      {
+        "name": "rear",
+        "data_type": "int",
+        "scope": "global",
+        "function": null,
+        "declared_line": 6,
+        "variable_id": "global::rear"
+      },
+      {
+        "name": "value",
+        "data_type": "int",
+        "scope": "local",
+        "function": "enqueue",
+        "declared_line": 8,
+        "variable_id": "enqueue::value"
+      },
+      {
+        "name": "value",
+        "data_type": "int",
+        "scope": "local",
+        "function": "dequeue",
+        "declared_line": 22,
+        "variable_id": "dequeue::value"
+      }
+    ],
+    "structures": [
+      {
+        "name": "queue",
+        "kind": "queue",
+        "storage_array": "queue",
+        "element_type": "int",
+        "capacity": 5,
+        "front_variable": "front",
+        "rear_variable": "rear"
+      }
+    ]
+  },
+  "events": [
+    {
+      "step": 1,
+      "line": 27,
+      "source_text": "int main() {",
+      "event_type": "program_start",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {},
+      "state_after": {},
+      "state_by_id": {},
+      "variable_id": null,
+      "explanation": "The program starts running at main."
+    },
+    {
+      "step": 2,
+      "line": 4,
+      "source_text": "int queue[MAX];",
+      "event_type": "array_declaration",
+      "name": "queue",
+      "data_type": "int[5]",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "size": 5,
+        "array_state": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "initialized_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "state_after": {
+        "queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "state_by_id": {
+        "global::queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "variable_id": "global::queue",
+      "explanation": "The array queue is declared with room for 5 elements, numbered 0 to 4; all elements start as 0."
+    },
+    {
+      "step": 3,
+      "line": 5,
+      "source_text": "int front = 0;",
+      "event_type": "variable_declaration",
+      "name": "front",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "0",
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": true
+      },
+      "state_after": {
+        "queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0"
+      },
+      "variable_id": "global::front",
+      "explanation": "The variable front is declared as int (a whole number) with the value 0."
+    },
+    {
+      "step": 4,
+      "line": 6,
+      "source_text": "int rear = -1;",
+      "event_type": "variable_declaration",
+      "name": "rear",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "-1",
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": true
+      },
+      "state_after": {
+        "queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "-1"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "-1"
+      },
+      "variable_id": "global::rear",
+      "explanation": "The variable rear is declared as int (a whole number) with the value -1."
+    },
+    {
+      "step": 5,
+      "line": 28,
+      "source_text": "enqueue(10);",
+      "event_type": "function_call",
+      "name": "enqueue",
+      "data_type": "void",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "enqueue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "enqueue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "enqueue",
+        "caller": "main",
+        "arguments": [
+          {
+            "name": "value",
+            "value": "10"
+          }
+        ],
+        "call_id": "call_1"
+      },
+      "state_after": {
+        "queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "-1",
+        "value": "10"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "-1",
+        "enqueue::value": "10"
+      },
+      "variable_id": null,
+      "explanation": "main calls the function enqueue with value = 10."
+    },
+    {
+      "step": 6,
+      "line": 9,
+      "source_text": "if (rear == MAX - 1) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "enqueue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "enqueue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "condition": "rear == MAX - 1",
+        "result": false,
+        "branch_taken": "none",
+        "left_operand": "rear",
+        "right_operand": "MAX - 1",
+        "operator": "==",
+        "left_value": "-1",
+        "right_value": "4",
+        "left_index": null,
+        "right_index": null
+      },
+      "state_after": {
+        "queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "-1",
+        "value": "10"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "-1",
+        "enqueue::value": "10"
+      },
+      "variable_id": null,
+      "explanation": "The condition rear == MAX - 1 is false, so the code inside the if is skipped."
+    },
+    {
+      "step": 7,
+      "line": 14,
+      "source_text": "queue[rear] = value;",
+      "event_type": "queue_enqueue",
+      "name": "queue",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "enqueue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "enqueue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "queue_name": "queue",
+        "value": "10",
+        "front_index": 0,
+        "rear_index": 0,
+        "size": 1,
+        "capacity": 5,
+        "queue_state": [
+          "10"
+        ],
+        "success": true,
+        "error": null
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "0",
+        "value": "10"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "0",
+        "enqueue::value": "10"
+      },
+      "variable_id": "global::queue",
+      "explanation": "10 is added at the rear of the queue queue, which now holds 1 item."
+    },
+    {
+      "step": 8,
+      "line": 15,
+      "source_text": "}",
+      "event_type": "function_return",
+      "name": "enqueue",
+      "data_type": "void",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "enqueue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "enqueue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "enqueue",
+        "returned_to": "main",
+        "return_value": null,
+        "locals_released": [
+          "value"
+        ],
+        "call_id": "call_1"
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "0"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "0"
+      },
+      "variable_id": null,
+      "explanation": "The function enqueue finishes and control goes back to main."
+    },
+    {
+      "step": 9,
+      "line": 29,
+      "source_text": "enqueue(20);",
+      "event_type": "function_call",
+      "name": "enqueue",
+      "data_type": "void",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "enqueue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "enqueue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "enqueue",
+        "caller": "main",
+        "arguments": [
+          {
+            "name": "value",
+            "value": "20"
+          }
+        ],
+        "call_id": "call_2"
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "0",
+        "value": "20"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "0",
+        "enqueue::value": "20"
+      },
+      "variable_id": null,
+      "explanation": "main calls the function enqueue with value = 20."
+    },
+    {
+      "step": 10,
+      "line": 9,
+      "source_text": "if (rear == MAX - 1) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "enqueue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "enqueue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "condition": "rear == MAX - 1",
+        "result": false,
+        "branch_taken": "none",
+        "left_operand": "rear",
+        "right_operand": "MAX - 1",
+        "operator": "==",
+        "left_value": "0",
+        "right_value": "4",
+        "left_index": null,
+        "right_index": null
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "0",
+        "value": "20"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "0",
+        "enqueue::value": "20"
+      },
+      "variable_id": null,
+      "explanation": "The condition rear == MAX - 1 is false, so the code inside the if is skipped."
+    },
+    {
+      "step": 11,
+      "line": 14,
+      "source_text": "queue[rear] = value;",
+      "event_type": "queue_enqueue",
+      "name": "queue",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "enqueue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "enqueue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "queue_name": "queue",
+        "value": "20",
+        "front_index": 0,
+        "rear_index": 1,
+        "size": 2,
+        "capacity": 5,
+        "queue_state": [
+          "10",
+          "20"
+        ],
+        "success": true,
+        "error": null
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "1",
+        "value": "20"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "1",
+        "enqueue::value": "20"
+      },
+      "variable_id": "global::queue",
+      "explanation": "20 is added at the rear of the queue queue, which now holds 2 items."
+    },
+    {
+      "step": 12,
+      "line": 15,
+      "source_text": "}",
+      "event_type": "function_return",
+      "name": "enqueue",
+      "data_type": "void",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "enqueue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "enqueue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "enqueue",
+        "returned_to": "main",
+        "return_value": null,
+        "locals_released": [
+          "value"
+        ],
+        "call_id": "call_2"
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "1"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "1"
+      },
+      "variable_id": null,
+      "explanation": "The function enqueue finishes and control goes back to main."
+    },
+    {
+      "step": 13,
+      "line": 30,
+      "source_text": "printf(\"Dequeued: %d\\n\", dequeue());",
+      "event_type": "function_call",
+      "name": "dequeue",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "dequeue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "dequeue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "dequeue",
+        "caller": "main",
+        "arguments": [],
+        "call_id": "call_3"
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "1"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "1"
+      },
+      "variable_id": null,
+      "explanation": "main calls the function dequeue with no arguments."
+    },
+    {
+      "step": 14,
+      "line": 18,
+      "source_text": "if (front > rear) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "dequeue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "dequeue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "condition": "front > rear",
+        "result": false,
+        "branch_taken": "none",
+        "left_operand": "front",
+        "right_operand": "rear",
+        "operator": ">",
+        "left_value": "0",
+        "right_value": "1",
+        "left_index": null,
+        "right_index": null
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "1"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "1"
+      },
+      "variable_id": null,
+      "explanation": "The condition front > rear is false, so the code inside the if is skipped."
+    },
+    {
+      "step": 15,
+      "line": 22,
+      "source_text": "int value = queue[front];",
+      "event_type": "variable_declaration",
+      "name": "value",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "10",
+      "context": {
+        "function": "dequeue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "dequeue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": true,
+        "expression": "queue[front]"
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "0",
+        "rear": "1",
+        "value": "10"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "0",
+        "global::rear": "1",
+        "dequeue::value": "10"
+      },
+      "variable_id": "dequeue::value",
+      "explanation": "The variable value is declared as int (a whole number) with the value 10."
+    },
+    {
+      "step": 16,
+      "line": 23,
+      "source_text": "front++;",
+      "event_type": "queue_dequeue",
+      "name": "queue",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "dequeue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "dequeue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "queue_name": "queue",
+        "value": "10",
+        "front_index": 1,
+        "rear_index": 1,
+        "size": 1,
+        "capacity": 5,
+        "queue_state": [
+          "20"
+        ],
+        "success": true,
+        "error": null
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "1",
+        "rear": "1",
+        "value": "10"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "1",
+        "global::rear": "1",
+        "dequeue::value": "10"
+      },
+      "variable_id": "global::queue",
+      "explanation": "10 is removed from the front of the queue queue, which now holds 1 item."
+    },
+    {
+      "step": 17,
+      "line": 24,
+      "source_text": "return value;",
+      "event_type": "function_return",
+      "name": "dequeue",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "10",
+      "context": {
+        "function": "dequeue",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "dequeue"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "dequeue",
+        "returned_to": "main",
+        "return_value": "10",
+        "locals_released": [
+          "value"
+        ],
+        "call_id": "call_3"
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "1",
+        "rear": "1"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "1",
+        "global::rear": "1"
+      },
+      "variable_id": null,
+      "explanation": "The function dequeue returns 10 to main."
+    },
+    {
+      "step": 18,
+      "line": 30,
+      "source_text": "printf(\"Dequeued: %d\\n\", dequeue());",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "text": "Dequeued: 10\n",
+        "stdout_total": "Dequeued: 10\n"
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "1",
+        "rear": "1"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "1",
+        "global::rear": "1"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"Dequeued: 10\\n\"."
+    },
+    {
+      "step": 19,
+      "line": 31,
+      "source_text": "return 0;",
+      "event_type": "program_end",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "exit_code": 0
+      },
+      "state_after": {
+        "queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "front": "1",
+        "rear": "1"
+      },
+      "state_by_id": {
+        "global::queue": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::front": "1",
+        "global::rear": "1"
+      },
+      "variable_id": null,
+      "explanation": "The program ends with exit code 0."
+    }
+  ]
+}

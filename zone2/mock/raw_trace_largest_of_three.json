@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "largest_of_three", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "", "int main() {", "    int a, b, c;", "    scanf(\"%d %d %d\", &a, &b, &c);", "", "    if (a >= b && a >= c) {", "        printf(\"%d\", a);", "    } else if (b >= a && b >= c) {", "        printf(\"%d\", b);", "    } else {", "        printf(\"%d\", c);", "    }", "", "    return 0;", "}"]},
+ "stdin": "5 9 7",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "sym_largest_of_three.json",
+ "symbol_table": {"variables": [{"name": "a", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "b", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "c", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 3}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 3, "function": "main", "call_stack": ["main"], "variables": {"a": "32767", "b": "-25888", "c": "32767"}, "stdout": ""},
+  {"step": 2, "line": 5, "function": "main", "call_stack": ["main"], "variables": {"a": "32767", "b": "-25888", "c": "32767"}, "stdout": ""},
+  {"step": 3, "line": 7, "function": "main", "call_stack": ["main"], "variables": {"a": "5", "b": "9", "c": "7"}, "stdout": ""},
+  {"step": 4, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"a": "5", "b": "9", "c": "7"}, "stdout": ""},
+  {"step": 5, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"a": "5", "b": "9", "c": "7"}, "stdout": ""},
+  {"step": 6, "line": 15, "function": "main", "call_stack": ["main"], "variables": {"a": "5", "b": "9", "c": "7"}, "stdout": "9"},
+  {"step": 7, "line": 16, "function": "main", "call_stack": ["main"], "variables": {"a": "5", "b": "9", "c": "7"}, "stdout": "9"}
+ ],
+ "stdout_final": "9",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

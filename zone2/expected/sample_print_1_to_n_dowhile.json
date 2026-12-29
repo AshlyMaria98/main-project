@@ -1,0 +1,613 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "program_name": "print_1_to_n_dowhile",
+    "language": "C",
+    "source_lines": [
+      "#include <stdio.h>",
+      "",
+      "int main() {",
+      "    int n, i = 1;",
+      "    scanf(\"%d\", &n);",
+      "",
+      "    do {",
+      "        printf(\"%d \", i);",
+      "        i++;",
+      "    } while (i <= n);",
+      "",
+      "    return 0;",
+      "}"
+    ],
+    "stdin": "3",
+    "total_events": 15,
+    "status": "completed",
+    "error_message": null,
+    "variables": [
+      {
+        "name": "n",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 4,
+        "variable_id": "main::n"
+      },
+      {
+        "name": "i",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 4,
+        "variable_id": "main::i"
+      }
+    ]
+  },
+  "events": [
+    {
+      "step": 1,
+      "line": 3,
+      "source_text": "int main() {",
+      "event_type": "program_start",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {},
+      "state_after": {},
+      "state_by_id": {},
+      "variable_id": null,
+      "explanation": "The program starts running at main."
+    },
+    {
+      "step": 2,
+      "line": 4,
+      "source_text": "int n, i = 1;",
+      "event_type": "variable_declaration",
+      "name": "n",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "?",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": false
+      },
+      "state_after": {
+        "n": "?"
+      },
+      "state_by_id": {
+        "main::n": "?"
+      },
+      "variable_id": "main::n",
+      "explanation": "The variable n is declared as int (a whole number); it has no value yet, so it shows ?."
+    },
+    {
+      "step": 3,
+      "line": 4,
+      "source_text": "int n, i = 1;",
+      "event_type": "variable_declaration",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "1",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": true
+      },
+      "state_after": {
+        "n": "?",
+        "i": "1"
+      },
+      "state_by_id": {
+        "main::n": "?",
+        "main::i": "1"
+      },
+      "variable_id": "main::i",
+      "explanation": "The variable i is declared as int (a whole number) with the value 1."
+    },
+    {
+      "step": 4,
+      "line": 5,
+      "source_text": "scanf(\"%d\", &n);",
+      "event_type": "input_read",
+      "name": "n",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "3",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "function": "scanf",
+        "format": "%d",
+        "raw_input": "3"
+      },
+      "state_after": {
+        "n": "3",
+        "i": "1"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "1"
+      },
+      "variable_id": "main::n",
+      "explanation": "scanf reads 3 from the input and stores it in n."
+    },
+    {
+      "step": 5,
+      "line": 7,
+      "source_text": "do {",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 1,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "do-while",
+        "iteration": 1,
+        "condition": "i <= n",
+        "result": true,
+        "loop_id": "loop_7"
+      },
+      "state_after": {
+        "n": "3",
+        "i": "1"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "1"
+      },
+      "variable_id": null,
+      "explanation": "The do-while loop body runs for the first time, before any check."
+    },
+    {
+      "step": 6,
+      "line": 8,
+      "source_text": "printf(\"%d \", i);",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 1,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "text": "1 ",
+        "stdout_total": "1 "
+      },
+      "state_after": {
+        "n": "3",
+        "i": "1"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "1"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"1 \"."
+    },
+    {
+      "step": 7,
+      "line": 9,
+      "source_text": "i++;",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "1",
+      "new_value": "2",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 1,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "n": "3",
+        "i": "2"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "2"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 1 to 2 by i++."
+    },
+    {
+      "step": 8,
+      "line": 10,
+      "source_text": "} while (i <= n);",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 2,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "do-while",
+        "iteration": 2,
+        "condition": "i <= n",
+        "result": true,
+        "loop_id": "loop_7"
+      },
+      "state_after": {
+        "n": "3",
+        "i": "2"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "2"
+      },
+      "variable_id": null,
+      "explanation": "Round 2 of the do-while loop starts because i <= n is true."
+    },
+    {
+      "step": 9,
+      "line": 8,
+      "source_text": "printf(\"%d \", i);",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 2,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "text": "2 ",
+        "stdout_total": "1 2 "
+      },
+      "state_after": {
+        "n": "3",
+        "i": "2"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "2"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"2 \"."
+    },
+    {
+      "step": 10,
+      "line": 9,
+      "source_text": "i++;",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "2",
+      "new_value": "3",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 2,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "n": "3",
+        "i": "3"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "3"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 2 to 3 by i++."
+    },
+    {
+      "step": 11,
+      "line": 10,
+      "source_text": "} while (i <= n);",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 3,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "do-while",
+        "iteration": 3,
+        "condition": "i <= n",
+        "result": true,
+        "loop_id": "loop_7"
+      },
+      "state_after": {
+        "n": "3",
+        "i": "3"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "3"
+      },
+      "variable_id": null,
+      "explanation": "Round 3 of the do-while loop starts because i <= n is true."
+    },
+    {
+      "step": 12,
+      "line": 8,
+      "source_text": "printf(\"%d \", i);",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 3,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "text": "3 ",
+        "stdout_total": "1 2 3 "
+      },
+      "state_after": {
+        "n": "3",
+        "i": "3"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "3"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"3 \"."
+    },
+    {
+      "step": 13,
+      "line": 9,
+      "source_text": "i++;",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "3",
+      "new_value": "4",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "do-while",
+          "iteration": 3,
+          "condition": "i <= n",
+          "loop_id": "loop_7",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "n": "3",
+        "i": "4"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "4"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 3 to 4 by i++."
+    },
+    {
+      "step": 14,
+      "line": 10,
+      "source_text": "} while (i <= n);",
+      "event_type": "loop_exit",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "do-while",
+        "total_iterations": 3,
+        "condition": "i <= n",
+        "reason": "condition_false",
+        "loop_id": "loop_7"
+      },
+      "state_after": {
+        "n": "3",
+        "i": "4"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "4"
+      },
+      "variable_id": null,
+      "explanation": "The do-while loop ends after 3 rounds because i <= n became false."
+    },
+    {
+      "step": 15,
+      "line": 12,
+      "source_text": "return 0;",
+      "event_type": "program_end",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "exit_code": 0
+      },
+      "state_after": {
+        "n": "3",
+        "i": "4"
+      },
+      "state_by_id": {
+        "main::n": "3",
+        "main::i": "4"
+      },
+      "variable_id": null,
+      "explanation": "The program ends with exit code 0."
+    }
+  ]
+}

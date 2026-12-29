@@ -1,0 +1,289 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "raw_trace.json (Zone 1 output, read by Zone 2)",
+  "description": "One record per debugger stop. The values in a step are the state BEFORE the line of that step runs. The effect of a line shows in the next step.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "program",
+    "stdin",
+    "ast_ref",
+    "symbol_table_ref",
+    "compile",
+    "steps",
+    "stdout_final",
+    "exit_code",
+    "status",
+    "error_message"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "language",
+        "source_file",
+        "source_lines"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "language": {
+          "const": "C"
+        },
+        "source_file": {
+          "type": "string"
+        },
+        "source_lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stdin": {
+      "type": "string"
+    },
+    "ast_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "File name of the AST produced by the C parser."
+    },
+    "symbol_table_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "File name of the symbol table."
+    },
+    "symbol_table": {
+      "$ref": "#/definitions/symbol_table",
+      "description": "Optional copy of the symbol table inside this file."
+    },
+    "compile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compiler",
+        "flags",
+        "success",
+        "messages"
+      ],
+      "properties": {
+        "compiler": {
+          "type": "string"
+        },
+        "flags": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "messages": {
+          "type": "string"
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/step"
+      }
+    },
+    "stdout_final": {
+      "type": "string",
+      "description": "Everything the program printed, read after it exited."
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "runtime_error",
+        "timeout",
+        "step_limit_reached",
+        "compile_error",
+        "unsupported"
+      ]
+    },
+    "error_message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "definitions": {
+    "value": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "line",
+        "function",
+        "call_stack",
+        "variables",
+        "stdout"
+      ],
+      "properties": {
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "function": {
+          "type": "string"
+        },
+        "call_stack": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "variables": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/value"
+          }
+        },
+        "stdout": {
+          "type": "string",
+          "description": "Total output printed before this step."
+        },
+        "returned": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "function",
+            "value"
+          ],
+          "description": "Present on the first step after a function returned.",
+          "properties": {
+            "function": {
+              "type": "string"
+            },
+            "value": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "shadowed_globals": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/value"
+          },
+          "description": "OPTIONAL. Only when a local variable hides a global variable of the same name: the global's value, keyed by name. Normally absent."
+        }
+      }
+    },
+    "symbol_table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variables",
+        "functions"
+      ],
+      "properties": {
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "data_type",
+              "scope",
+              "function",
+              "declared_line",
+              "is_parameter"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "data_type": {
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "global",
+                  "local"
+                ]
+              },
+              "function": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "declared_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "is_parameter": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "return_type",
+              "line"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "return_type": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

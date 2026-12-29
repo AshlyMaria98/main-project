@@ -1,0 +1,1430 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "structured_trace.json (Zone 2 output, read by Zone 3 and Zone 4)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "meta",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "program_name",
+        "language",
+        "source_lines",
+        "stdin",
+        "total_events",
+        "status",
+        "error_message"
+      ],
+      "properties": {
+        "program_name": {
+          "type": "string"
+        },
+        "language": {
+          "const": "C"
+        },
+        "source_lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stdin": {
+          "type": "string"
+        },
+        "total_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "runtime_error",
+            "timeout",
+            "step_limit_reached",
+            "compile_error",
+            "unsupported"
+          ]
+        },
+        "error_message": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "data_type",
+              "scope",
+              "function",
+              "declared_line",
+              "variable_id"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "data_type": {
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "global",
+                  "local"
+                ]
+              },
+              "function": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "declared_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "variable_id": {
+                "type": "string",
+                "description": "Unique and constant: '<function>::<name>' or 'global::<name>'."
+              }
+            }
+          }
+        },
+        "structures": {
+          "description": "Stack and queue structures found in the program (only when the program has them).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "kind",
+              "storage_array",
+              "element_type",
+              "capacity"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "stack",
+                  "queue"
+                ]
+              },
+              "storage_array": {
+                "type": "string"
+              },
+              "element_type": {
+                "type": "string"
+              },
+              "capacity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "top_variable": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "front_variable": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rear_variable": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/event"
+      }
+    }
+  },
+  "definitions": {
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "function",
+        "scope",
+        "call_depth",
+        "call_stack",
+        "loop",
+        "branch"
+      ],
+      "properties": {
+        "function": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "global",
+            "local"
+          ]
+        },
+        "call_depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "call_stack": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "loop": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "iteration",
+                "condition",
+                "loop_id",
+                "parent_loop_id",
+                "nesting_level"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "for",
+                    "while",
+                    "do-while"
+                  ]
+                },
+                "iteration": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "condition": {
+                  "type": "string"
+                },
+                "loop_id": {
+                  "type": "string",
+                  "description": "'loop_<line of the for/while/do keyword>', e.g. 'loop_12'."
+                },
+                "parent_loop_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nesting_level": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "1 = outermost loop."
+                }
+              }
+            }
+          ]
+        },
+        "branch": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "construct",
+                "taken"
+              ],
+              "properties": {
+                "construct": {
+                  "enum": [
+                    "if",
+                    "else-if",
+                    "else"
+                  ]
+                },
+                "taken": {
+                  "enum": [
+                    "then",
+                    "else"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "line",
+        "source_text",
+        "event_type",
+        "name",
+        "data_type",
+        "previous_value",
+        "new_value",
+        "context",
+        "details",
+        "state_after",
+        "explanation",
+        "variable_id",
+        "state_by_id"
+      ],
+      "properties": {
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Event number, 1-based, in execution order (see schema description)."
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_text": {
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "program_start",
+            "variable_declaration",
+            "variable_assignment",
+            "input_read",
+            "output",
+            "condition_check",
+            "loop_iteration",
+            "loop_exit",
+            "array_declaration",
+            "array_access",
+            "array_update",
+            "swap",
+            "function_call",
+            "function_return",
+            "string_operation",
+            "line_step",
+            "program_error",
+            "program_end",
+            "stack_push",
+            "stack_pop",
+            "queue_enqueue",
+            "queue_dequeue"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "previous_value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "new_value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context": {
+          "$ref": "#/definitions/context"
+        },
+        "details": {
+          "type": "object"
+        },
+        "state_after": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        },
+        "narration_hint": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One simple sentence describing this event (for Zone 4 narration and the UI)."
+        },
+        "variable_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The variable this event is about (the array for array/swap/stack/queue events); null when no single variable is involved."
+        },
+        "state_by_id": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "description": "Same content as state_after but keyed by variable_id, so same-named variables in different scopes never collide."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "variable_declaration"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "initialized"
+                ],
+                "properties": {
+                  "initialized": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "data_type": {
+                "type": "string"
+              },
+              "new_value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "data_type",
+              "new_value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "variable_assignment"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "expression"
+                ],
+                "properties": {
+                  "expression": {
+                    "type": "string"
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "new_value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "new_value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "input_read"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "function",
+                  "format",
+                  "raw_input"
+                ],
+                "properties": {
+                  "array_name": {
+                    "type": "string"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "array_state": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "new_value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "new_value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "output"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "text",
+                  "stdout_total"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "stdout_total": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "condition_check"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "condition",
+                  "result",
+                  "branch_taken"
+                ],
+                "properties": {
+                  "condition": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "type": "boolean"
+                  },
+                  "branch_taken": {
+                    "enum": [
+                      "then",
+                      "else",
+                      "none"
+                    ]
+                  },
+                  "left_operand": {
+                    "type": "string",
+                    "description": "Optional comparison details, present only for a single comparison such as a[j] > a[j + 1] (not for && or ||). Text of the left side."
+                  },
+                  "right_operand": {
+                    "type": "string",
+                    "description": "Text of the right side of the comparison."
+                  },
+                  "operator": {
+                    "enum": [
+                      "==",
+                      "!=",
+                      "<",
+                      "<=",
+                      ">",
+                      ">="
+                    ],
+                    "description": "The comparison operator."
+                  },
+                  "left_value": {
+                    "type": "string",
+                    "description": "Value of the left side when the condition was checked."
+                  },
+                  "right_value": {
+                    "type": "string",
+                    "description": "Value of the right side when the condition was checked."
+                  },
+                  "left_index": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Array index used by the left side (e.g. 0 for a[j] when j is 0); null if the left side is not an array element."
+                  },
+                  "right_index": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Array index used by the right side; null if the right side is not an array element."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "loop_iteration"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "loop_kind",
+                  "iteration",
+                  "condition",
+                  "result",
+                  "loop_id"
+                ],
+                "properties": {
+                  "loop_kind": {
+                    "enum": [
+                      "for",
+                      "while",
+                      "do-while"
+                    ]
+                  },
+                  "iteration": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "condition": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "const": true
+                  },
+                  "loop_id": {
+                    "type": "string",
+                    "description": "Id of the loop this iteration belongs to; equals context.loop.loop_id ('loop_<line of the for/while/do keyword>')."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "loop_exit"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "loop_kind",
+                  "total_iterations",
+                  "condition",
+                  "loop_id"
+                ],
+                "properties": {
+                  "loop_kind": {
+                    "enum": [
+                      "for",
+                      "while",
+                      "do-while"
+                    ]
+                  },
+                  "total_iterations": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "condition": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "enum": [
+                      "condition_false",
+                      "break",
+                      "return"
+                    ]
+                  },
+                  "loop_id": {
+                    "type": "string",
+                    "description": "Id of the loop that ended; equals the loop_id the loop had while it ran."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "array_declaration"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "size",
+                  "array_state",
+                  "initialized_indices"
+                ],
+                "properties": {
+                  "size": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "array_state": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "initialized_indices": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "description": "Indices that hold a value right after the declaration ([] for a local array without initializer, all indices for a global array or a full initializer)."
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "data_type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "data_type"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "array_access"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "array_name",
+                  "index",
+                  "value"
+                ],
+                "properties": {
+                  "array_name": {
+                    "type": "string"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "array_update"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "array_name",
+                  "index",
+                  "array_state"
+                ],
+                "properties": {
+                  "array_name": {
+                    "type": "string"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "array_state": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "previous_value": {
+                "type": "string"
+              },
+              "new_value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "previous_value",
+              "new_value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "swap"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "array_name",
+                  "index_a",
+                  "index_b",
+                  "array_state",
+                  "value_a",
+                  "value_b"
+                ],
+                "properties": {
+                  "index_a": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "index_b": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "array_state": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "value_a": {
+                    "type": "string",
+                    "description": "Value of the element at index_a BEFORE the swap."
+                  },
+                  "value_b": {
+                    "type": "string",
+                    "description": "Value of the element at index_b BEFORE the swap. array_state is the whole array AFTER the swap."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "function_call"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "callee",
+                  "caller",
+                  "arguments",
+                  "call_id"
+                ],
+                "properties": {
+                  "arguments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "call_id": {
+                    "type": "string",
+                    "description": "'call_<n>', n = 1, 2, ... in order of calls."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "function_return"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "callee",
+                  "returned_to",
+                  "return_value",
+                  "call_id"
+                ],
+                "properties": {
+                  "return_value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "locals_released": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "call_id": {
+                    "type": "string",
+                    "description": "Id of the call this return belongs to (same as in the function_call event)."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "string_operation"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "operation",
+                  "arguments",
+                  "result"
+                ],
+                "properties": {
+                  "operation": {
+                    "type": "string"
+                  },
+                  "arguments": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "result": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "program_error"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "error_kind",
+                  "message"
+                ],
+                "properties": {
+                  "error_kind": {
+                    "enum": [
+                      "runtime_error",
+                      "timeout",
+                      "step_limit_reached",
+                      "signal"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "program_end"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "exit_code"
+                ],
+                "properties": {
+                  "exit_code": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "stack_push"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "stack_name",
+                  "value",
+                  "top_index",
+                  "capacity",
+                  "stack_state",
+                  "success",
+                  "error"
+                ],
+                "properties": {
+                  "stack_name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "top_index": {
+                    "type": "integer",
+                    "minimum": -1
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "stack_state": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "success": {
+                    "type": "boolean"
+                  },
+                  "error": {
+                    "enum": [
+                      null,
+                      "overflow",
+                      "underflow"
+                    ]
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "stack_pop"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "stack_name",
+                  "value",
+                  "top_index",
+                  "capacity",
+                  "stack_state",
+                  "success",
+                  "error"
+                ],
+                "properties": {
+                  "stack_name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "top_index": {
+                    "type": "integer",
+                    "minimum": -1
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "stack_state": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "success": {
+                    "type": "boolean"
+                  },
+                  "error": {
+                    "enum": [
+                      null,
+                      "overflow",
+                      "underflow"
+                    ]
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "queue_enqueue"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "queue_name",
+                  "value",
+                  "front_index",
+                  "rear_index",
+                  "size",
+                  "capacity",
+                  "queue_state",
+                  "success",
+                  "error"
+                ],
+                "properties": {
+                  "queue_name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "front_index": {
+                    "type": "integer",
+                    "minimum": -1
+                  },
+                  "rear_index": {
+                    "type": "integer",
+                    "minimum": -1
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "queue_state": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "success": {
+                    "type": "boolean"
+                  },
+                  "error": {
+                    "enum": [
+                      null,
+                      "overflow",
+                      "underflow"
+                    ]
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "queue_dequeue"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "queue_name",
+                  "value",
+                  "front_index",
+                  "rear_index",
+                  "size",
+                  "capacity",
+                  "queue_state",
+                  "success",
+                  "error"
+                ],
+                "properties": {
+                  "queue_name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "front_index": {
+                    "type": "integer",
+                    "minimum": -1
+                  },
+                  "rear_index": {
+                    "type": "integer",
+                    "minimum": -1
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "queue_state": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "success": {
+                    "type": "boolean"
+                  },
+                  "error": {
+                    "enum": [
+                      null,
+                      "overflow",
+                      "underflow"
+                    ]
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "description": "Output of Zone 2, input of Zone 3 and Zone 4. Version 1.0. CONVENTIONS: (1) Event field 'step' is the event number, 1-based, increasing by 1 in execution order; several events that come from one debugger step get consecutive numbers in the order they happened, and the 'events' array is in the same order. (2) All line numbers are 1-based. (3) Uninitialized scalars and array elements are the string '?'. Characters are one-character strings. Values are always strings. (4) Arrays (state_after, state_by_id, array_state) list elements from index 0 up to the highest element that has been written or initialized; an element inside that range that was never written is '?'. Elements after that range are uninitialized and not listed. The declared size is array_declaration.details.size and initialized_indices says which elements start with a value (global arrays start as all 0). array_state is always the whole array AFTER the operation. (5) stack_state / queue_state list only the ACTIVE items (stack bottom to top, queue front to rear); empty slots are not listed. The storage array itself appears in state_after in full. A failed operation has success=false, error='overflow' or 'underflow', value=null, and leaves the state unchanged. (6) variable_id is '<function>::<name>' for a local or parameter and 'global::<name>' for a global, e.g. 'main::i', 'add::result', 'global::total'. It never changes during the program. state_after is keyed by plain name (if two active variables share a name it shows the one visible to the code); state_by_id is keyed by variable_id and always lists every variable. (7) Recursion is not supported in version 1, so variable_id + the function name identifies a variable uniquely."
+}

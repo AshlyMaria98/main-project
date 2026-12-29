@@ -1,0 +1,33 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "stack_push_pop", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "#define MAX 5", "", "int stack[MAX];", "int top = -1;", "", "void push(int value) {", "    if (top == MAX - 1) {", "        printf(\"Stack overflow\\n\");", "        return;", "    }", "    top++;", "    stack[top] = value;", "}", "", "int pop() {", "    if (top == -1) {", "        printf(\"Stack underflow\\n\");", "        return -1;", "    }", "    int value = stack[top];", "    top--;", "    return value;", "}", "", "int main() {", "    push(10);", "    push(20);", "    printf(\"Popped: %d\\n\", pop());", "    return 0;", "}"]},
+ "stdin": "",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "symbol_table_stack_push_pop.json",
+ "symbol_table": {"variables": [{"name": "stack", "data_type": "int [5]", "scope": "global", "function": null, "declared_line": 4, "is_parameter": false}, {"name": "top", "data_type": "int", "scope": "global", "function": null, "declared_line": 5, "is_parameter": false}, {"name": "value", "data_type": "int", "scope": "local", "function": "push", "declared_line": 7, "is_parameter": true}, {"name": "value", "data_type": "int", "scope": "local", "function": "pop", "declared_line": 21, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 26}, {"name": "push", "return_type": "void", "line": 7}, {"name": "pop", "return_type": "int", "line": 16}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 27, "function": "main", "call_stack": ["main"], "variables": {"top": "-1", "stack": ["0", "0", "0", "0", "0"]}, "stdout": ""},
+  {"step": 2, "line": 8, "function": "push", "call_stack": ["main", "push"], "variables": {"top": "-1", "stack": ["0", "0", "0", "0", "0"], "value": "10"}, "stdout": ""},
+  {"step": 3, "line": 12, "function": "push", "call_stack": ["main", "push"], "variables": {"top": "-1", "stack": ["0", "0", "0", "0", "0"], "value": "10"}, "stdout": ""},
+  {"step": 4, "line": 13, "function": "push", "call_stack": ["main", "push"], "variables": {"top": "0", "stack": ["0", "0", "0", "0", "0"], "value": "10"}, "stdout": ""},
+  {"step": 5, "line": 14, "function": "push", "call_stack": ["main", "push"], "variables": {"top": "0", "stack": ["10", "0", "0", "0", "0"], "value": "10"}, "stdout": ""},
+  {"step": 6, "line": 28, "function": "main", "call_stack": ["main"], "variables": {"top": "0", "stack": ["10", "0", "0", "0", "0"]}, "stdout": "", "returned": {"function": "push", "value": null}},
+  {"step": 7, "line": 8, "function": "push", "call_stack": ["main", "push"], "variables": {"top": "0", "stack": ["10", "0", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 8, "line": 12, "function": "push", "call_stack": ["main", "push"], "variables": {"top": "0", "stack": ["10", "0", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 9, "line": 13, "function": "push", "call_stack": ["main", "push"], "variables": {"top": "1", "stack": ["10", "0", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 10, "line": 14, "function": "push", "call_stack": ["main", "push"], "variables": {"top": "1", "stack": ["10", "20", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 11, "line": 29, "function": "main", "call_stack": ["main"], "variables": {"top": "1", "stack": ["10", "20", "0", "0", "0"]}, "stdout": "", "returned": {"function": "push", "value": null}},
+  {"step": 12, "line": 17, "function": "pop", "call_stack": ["main", "pop"], "variables": {"top": "1", "stack": ["10", "20", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 13, "line": 21, "function": "pop", "call_stack": ["main", "pop"], "variables": {"top": "1", "stack": ["10", "20", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 14, "line": 22, "function": "pop", "call_stack": ["main", "pop"], "variables": {"top": "1", "stack": ["10", "20", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 15, "line": 23, "function": "pop", "call_stack": ["main", "pop"], "variables": {"top": "0", "stack": ["10", "20", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 16, "line": 24, "function": "pop", "call_stack": ["main", "pop"], "variables": {"top": "0", "stack": ["10", "20", "0", "0", "0"], "value": "20"}, "stdout": ""},
+  {"step": 17, "line": 30, "function": "main", "call_stack": ["main"], "variables": {"top": "0", "stack": ["10", "20", "0", "0", "0"]}, "stdout": "Popped: 20\n", "returned": {"function": "pop", "value": "20"}},
+  {"step": 18, "line": 31, "function": "main", "call_stack": ["main"], "variables": {"top": "0", "stack": ["10", "20", "0", "0", "0"]}, "stdout": "Popped: 20\n"}
+ ],
+ "stdout_final": "Popped: 20\n",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

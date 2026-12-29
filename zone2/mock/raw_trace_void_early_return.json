@@ -1,0 +1,32 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "f5", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "", "void greet() {", "    printf(\"Hello\\n\");", "}", "", "void early(int n) {", "    int x = 5;", "    if (n > 3) {", "        printf(\"big\\n\");", "        return;", "    }", "    int y = n + x;", "    printf(\"%d\\n\", y);", "}", "", "int main() {", "    greet();", "    early(5);", "    early(1);", "    return 0;", "}"]},
+ "stdin": "\n",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "symbol_table_f5.json",
+ "symbol_table": {"variables": [{"name": "n", "data_type": "int", "scope": "local", "function": "early", "declared_line": 7, "is_parameter": true}, {"name": "x", "data_type": "int", "scope": "local", "function": "early", "declared_line": 8, "is_parameter": false}, {"name": "y", "data_type": "int", "scope": "local", "function": "early", "declared_line": 13, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 17}, {"name": "greet", "return_type": "void", "line": 3}, {"name": "early", "return_type": "void", "line": 7}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 18, "function": "main", "call_stack": ["main"], "variables": {}, "stdout": ""},
+  {"step": 2, "line": 4, "function": "greet", "call_stack": ["main", "greet"], "variables": {}, "stdout": ""},
+  {"step": 3, "line": 5, "function": "greet", "call_stack": ["main", "greet"], "variables": {}, "stdout": "Hello\n"},
+  {"step": 4, "line": 19, "function": "main", "call_stack": ["main"], "variables": {}, "stdout": "Hello\n", "returned": {"function": "greet", "value": null}},
+  {"step": 5, "line": 8, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "5", "x": "1431654784", "y": "21845"}, "stdout": "Hello\n"},
+  {"step": 6, "line": 9, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "5", "x": "5", "y": "21845"}, "stdout": "Hello\n"},
+  {"step": 7, "line": 10, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "5", "x": "5", "y": "21845"}, "stdout": "Hello\n"},
+  {"step": 8, "line": 11, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "5", "x": "5", "y": "21845"}, "stdout": "Hello\nbig\n"},
+  {"step": 9, "line": 15, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "5", "x": "5", "y": "21845"}, "stdout": "Hello\nbig\n"},
+  {"step": 10, "line": 20, "function": "main", "call_stack": ["main"], "variables": {}, "stdout": "Hello\nbig\n", "returned": {"function": "early", "value": null}},
+  {"step": 11, "line": 8, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "1", "x": "5", "y": "21845"}, "stdout": "Hello\nbig\n"},
+  {"step": 12, "line": 9, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "1", "x": "5", "y": "21845"}, "stdout": "Hello\nbig\n"},
+  {"step": 13, "line": 13, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "1", "x": "5", "y": "21845"}, "stdout": "Hello\nbig\n"},
+  {"step": 14, "line": 14, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "1", "x": "5", "y": "6"}, "stdout": "Hello\nbig\n"},
+  {"step": 15, "line": 15, "function": "early", "call_stack": ["main", "early"], "variables": {"n": "1", "x": "5", "y": "6"}, "stdout": "Hello\nbig\n6\n"},
+  {"step": 16, "line": 21, "function": "main", "call_stack": ["main"], "variables": {}, "stdout": "Hello\nbig\n6\n", "returned": {"function": "early", "value": null}},
+  {"step": 17, "line": 22, "function": "main", "call_stack": ["main"], "variables": {}, "stdout": "Hello\nbig\n6\n"}
+ ],
+ "stdout_final": "Hello\nbig\n6\n",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

@@ -1,0 +1,29 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "prime_number", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "", "int main() {", "    int n, i, prime = 1;", "    scanf(\"%d\", &n);", "", "    if (n <= 1) prime = 0;", "", "    for (i = 2; i < n; i++) {", "        if (n % i == 0) {", "            prime = 0;", "            break;", "        }", "    }", "", "    if (prime)", "        printf(\"Prime\");", "    else", "        printf(\"Not Prime\");", "", "    return 0;", "}"]},
+ "stdin": "9",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "sym_prime_number.json",
+ "symbol_table": {"variables": [{"name": "i", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "n", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "prime", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 3}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 3, "function": "main", "call_stack": ["main"], "variables": {"n": "32767", "i": "-25856", "prime": "32767"}, "stdout": ""},
+  {"step": 2, "line": 4, "function": "main", "call_stack": ["main"], "variables": {"n": "32767", "i": "-25856", "prime": "32767"}, "stdout": ""},
+  {"step": 3, "line": 5, "function": "main", "call_stack": ["main"], "variables": {"n": "32767", "i": "-25856", "prime": "1"}, "stdout": ""},
+  {"step": 4, "line": 7, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "-25856", "prime": "1"}, "stdout": ""},
+  {"step": 5, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "-25856", "prime": "1"}, "stdout": ""},
+  {"step": 6, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "2", "prime": "1"}, "stdout": ""},
+  {"step": 7, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "2", "prime": "1"}, "stdout": ""},
+  {"step": 8, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "3", "prime": "1"}, "stdout": ""},
+  {"step": 9, "line": 11, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "3", "prime": "1"}, "stdout": ""},
+  {"step": 10, "line": 12, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "3", "prime": "0"}, "stdout": ""},
+  {"step": 11, "line": 16, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "3", "prime": "0"}, "stdout": ""},
+  {"step": 12, "line": 19, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "3", "prime": "0"}, "stdout": ""},
+  {"step": 13, "line": 21, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "3", "prime": "0"}, "stdout": "Not Prime"},
+  {"step": 14, "line": 22, "function": "main", "call_stack": ["main"], "variables": {"n": "9", "i": "3", "prime": "0"}, "stdout": "Not Prime"}
+ ],
+ "stdout_final": "Not Prime",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

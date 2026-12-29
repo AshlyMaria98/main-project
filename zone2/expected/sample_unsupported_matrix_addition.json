@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "program_name": "matrix_addition",
+    "language": "C",
+    "source_lines": [
+      "#include <stdio.h>",
+      "",
+      "int main() {",
+      "    int a[10][10], b[10][10], c[10][10];",
+      "    int r, col, i, j;",
+      "",
+      "    scanf(\"%d %d\", &r, &col);",
+      "",
+      "    for (i = 0; i < r; i++)",
+      "        for (j = 0; j < col; j++)",
+      "            scanf(\"%d\", &a[i][j]);",
+      "",
+      "    for (i = 0; i < r; i++)",
+      "        for (j = 0; j < col; j++)",
+      "            scanf(\"%d\", &b[i][j]);",
+      "",
+      "    for (i = 0; i < r; i++)",
+      "        for (j = 0; j < col; j++)",
+      "            c[i][j] = a[i][j] + b[i][j];",
+      "",
+      "    for (i = 0; i < r; i++) {",
+      "        for (j = 0; j < col; j++)",
+      "            printf(\"%d \", c[i][j]);",
+      "        printf(\"\\n\");",
+      "    }",
+      "",
+      "    return 0;",
+      "}"
+    ],
+    "stdin": "",
+    "total_events": 0,
+    "status": "unsupported",
+    "error_message": "Unsupported construct on line 4: two-dimensional array a[10][10]. Matrix Addition cannot be visualized yet."
+  },
+  "events": []
+}
