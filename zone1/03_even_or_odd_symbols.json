@@ -1,0 +1,16 @@
+{
+  "main": {
+    "line": 3,
+    "variables": [
+      {
+        "name": "num",
+        "line": 4
+      }
+    ],
+    "assigned_on": {
+      "num": [
+        6
+      ]
+    }
+  }
+}

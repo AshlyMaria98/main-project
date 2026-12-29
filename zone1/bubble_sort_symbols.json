@@ -1,0 +1,51 @@
+{
+  "variables": [
+    {
+      "name": "n",
+      "data_type": "int",
+      "scope": "local",
+      "function": "main",
+      "declared_line": 4,
+      "is_parameter": false
+    },
+    {
+      "name": "i",
+      "data_type": "int",
+      "scope": "local",
+      "function": "main",
+      "declared_line": 4,
+      "is_parameter": false
+    },
+    {
+      "name": "j",
+      "data_type": "int",
+      "scope": "local",
+      "function": "main",
+      "declared_line": 4,
+      "is_parameter": false
+    },
+    {
+      "name": "temp",
+      "data_type": "int",
+      "scope": "local",
+      "function": "main",
+      "declared_line": 4,
+      "is_parameter": false
+    },
+    {
+      "name": "a",
+      "data_type": "int[n]",
+      "scope": "local",
+      "function": "main",
+      "declared_line": 12,
+      "is_parameter": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "return_type": "int",
+      "line": 3
+    }
+  ]
+}

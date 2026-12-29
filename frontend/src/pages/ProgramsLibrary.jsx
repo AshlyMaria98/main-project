@@ -24,6 +24,7 @@ int main() {
 
 int main() {
     int a, b, sum;
+    printf("Enter two numbers:\\n");
     scanf("%d %d", &a, &b);
     sum = a + b;
     printf("Sum = %d", sum);
@@ -39,6 +40,7 @@ int main() {
 
 int main() {
     int num;
+    printf("Enter a number:\\n");
     scanf("%d", &num);
 
     if (num % 2 == 0) {
@@ -59,6 +61,7 @@ int main() {
 
 int main() {
     int a, b, c;
+    printf("Enter three numbers:\\n");
     scanf("%d %d %d", &a, &b, &c);
 
     if (a >= b && a >= c) {
@@ -83,6 +86,7 @@ int main() {
     int n, i;
     int fact = 1;
 
+    printf("Enter n:\\n");
     scanf("%d", &n);
 
     for (i = 1; i <= n; i++) {
@@ -103,6 +107,7 @@ int main() {
 int main() {
     int n, i, a = 0, b = 1, c;
 
+    printf("Enter the number of terms:\\n");
     scanf("%d", &n);
 
     for (i = 0; i < n; i++) {
@@ -124,6 +129,7 @@ int main() {
 
 int main() {
     int n, i;
+    printf("Enter a number:\\n");
     scanf("%d", &n);
 
     for (i = 1; i <= 10; i++) {
@@ -142,6 +148,7 @@ int main() {
 
 int main() {
     int n, i, prime = 1;
+    printf("Enter a number:\\n");
     scanf("%d", &n);
 
     if (n <= 1) prime = 0;
@@ -170,6 +177,7 @@ int main() {
 
 int main() {
     int n, digit, reverse = 0;
+    printf("Enter a number:\\n");
     scanf("%d", &n);
 
     while (n != 0) {
@@ -191,6 +199,7 @@ int main() {
 
 int main() {
     int n, original, digit, reverse = 0;
+    printf("Enter a number:\\n");
     scanf("%d", &n);
     original = n;
 
@@ -216,11 +225,18 @@ int main() {
     code: `#include <stdio.h>
 
 int main() {
-    int a[100], n, i, sum = 0;
+    int n, i, sum = 0;
     float average;
 
+    printf("Enter the count:\\n");
     scanf("%d", &n);
+    if (n < 1 || n > 20) {
+        printf("Count must be 1 to 20");
+        return 0;
+    }
+    int a[20];
 
+    printf("Enter the numbers:\\n");
     for (i = 0; i < n; i++) {
         scanf("%d", &a[i]);
         sum += a[i];
@@ -240,10 +256,17 @@ int main() {
     code: `#include <stdio.h>
 
 int main() {
-    int a[100], n, i, largest;
+    int n, i, largest;
 
+    printf("Enter the count:\\n");
     scanf("%d", &n);
+    if (n < 1 || n > 20) {
+        printf("Count must be 1 to 20");
+        return 0;
+    }
+    int a[20];
 
+    printf("Enter the numbers:\\n");
     for (i = 0; i < n; i++) {
         scanf("%d", &a[i]);
     }
@@ -268,13 +291,21 @@ int main() {
     code: `#include <stdio.h>
 
 int main() {
-    int a[100], n, key, i, found = 0;
+    int n, key, i, found = 0;
 
+    printf("Enter the count:\\n");
     scanf("%d", &n);
+    if (n < 1 || n > 20) {
+        printf("Count must be 1 to 20");
+        return 0;
+    }
+    int a[20];
 
+    printf("Enter the numbers:\\n");
     for (i = 0; i < n; i++)
         scanf("%d", &a[i]);
 
+    printf("Enter the number to search:\\n");
     scanf("%d", &key);
 
     for (i = 0; i < n; i++) {
@@ -299,14 +330,22 @@ int main() {
     code: `#include <stdio.h>
 
 int main() {
-    int a[100], n, key, low = 0;
+    int n, key, low = 0;
     int high, mid, i;
 
+    printf("Enter the count:\\n");
     scanf("%d", &n);
+    if (n < 1 || n > 20) {
+        printf("Count must be 1 to 20");
+        return 0;
+    }
+    int a[20];
 
+    printf("Enter the sorted numbers:\\n");
     for (i = 0; i < n; i++)
         scanf("%d", &a[i]);
 
+    printf("Enter the number to search:\\n");
     scanf("%d", &key);
     high = n - 1;
 
@@ -335,10 +374,17 @@ int main() {
     code: `#include <stdio.h>
 
 int main() {
-    int a[100], n, i, j, temp;
+    int n, i, j, temp;
 
+    printf("Enter the count:\\n");
     scanf("%d", &n);
+    if (n < 1 || n > 20) {
+        printf("Count must be 1 to 20");
+        return 0;
+    }
+    int a[20];
 
+    printf("Enter the numbers:\\n");
     for (i = 0; i < n; i++)
         scanf("%d", &a[i]);
 
@@ -366,10 +412,17 @@ int main() {
     code: `#include <stdio.h>
 
 int main() {
-    int a[100], n, i, j, min, temp;
+    int n, i, j, min, temp;
 
+    printf("Enter the count:\\n");
     scanf("%d", &n);
+    if (n < 1 || n > 20) {
+        printf("Count must be 1 to 20");
+        return 0;
+    }
+    int a[20];
 
+    printf("Enter the numbers:\\n");
     for (i = 0; i < n; i++)
         scanf("%d", &a[i]);
 
@@ -400,15 +453,22 @@ int main() {
     code: `#include <stdio.h>
 
 int main() {
-    int a[10][10], b[10][10], c[10][10];
     int r, col, i, j;
 
+    printf("Enter rows and columns:\\n");
     scanf("%d %d", &r, &col);
+    if (r < 1 || r > 5 || col < 1 || col > 5) {
+        printf("Sizes must be 1 to 5");
+        return 0;
+    }
+    int a[r][col], b[r][col], c[r][col];
 
+    printf("Enter the first matrix:\\n");
     for (i = 0; i < r; i++)
         for (j = 0; j < col; j++)
             scanf("%d", &a[i][j]);
 
+    printf("Enter the second matrix:\\n");
     for (i = 0; i < r; i++)
         for (j = 0; j < col; j++)
             scanf("%d", &b[i][j]);
@@ -434,21 +494,33 @@ int main() {
     code: `#include <stdio.h>
 
 int main() {
-    int a[10][10], b[10][10], c[10][10] = {0};
     int r1, c1, r2, c2, i, j, k;
 
+    printf("Enter rows and columns of the first matrix:\\n");
     scanf("%d %d", &r1, &c1);
+    printf("Enter rows and columns of the second matrix:\\n");
     scanf("%d %d", &r2, &c2);
+    if (r1 < 1 || r1 > 5 || c1 < 1 || c1 > 5 || r2 < 1 || r2 > 5 || c2 < 1 || c2 > 5) {
+        printf("Sizes must be 1 to 5");
+        return 0;
+    }
 
     if (c1 != r2) {
         printf("Multiplication not possible");
         return 0;
     }
 
+    int a[r1][c1], b[r2][c2], c[r1][c2];
+    for (i = 0; i < r1; i++)
+        for (j = 0; j < c2; j++)
+            c[i][j] = 0;
+
+    printf("Enter the first matrix:\\n");
     for (i = 0; i < r1; i++)
         for (j = 0; j < c1; j++)
             scanf("%d", &a[i][j]);
 
+    printf("Enter the second matrix:\\n");
     for (i = 0; i < r2; i++)
         for (j = 0; j < c2; j++)
             scanf("%d", &b[i][j]);
@@ -479,6 +551,7 @@ int main() {
     char str[100];
     int i;
 
+    printf("Enter a string:\\n");
     fgets(str, sizeof(str), stdin);
     str[strcspn(str, "\\n")] = '\\0';
 
@@ -504,9 +577,242 @@ int factorial(int n) {
 
 int main() {
     int n;
+    printf("Enter n:\\n");
     scanf("%d", &n);
 
     printf("%d", factorial(n));
+    return 0;
+}`
+  },
+  {
+    id: 21,
+    name: "Print 1 to N (Do-While)",
+    level: "Beginner",
+    description: "Input: n (1 or more)",
+    code: `#include <stdio.h>
+
+int main() {
+    int n, i = 1;
+    printf("Enter n:\\n");
+    scanf("%d", &n);
+    do {
+        printf("%d ", i);
+        i++;
+    } while (i <= n);
+    return 0;
+}`
+  },
+  {
+    id: 22,
+    name: "Addition Using a Function",
+    level: "Beginner",
+    description: "Input: two numbers",
+    code: `#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int x, y, sum;
+    printf("Enter two numbers:\\n");
+    scanf("%d %d", &x, &y);
+    sum = add(x, y);
+    printf("Sum = %d", sum);
+    return 0;
+}`
+  },
+  {
+    id: 23,
+    name: "Maximum of Two Using a Function",
+    level: "Beginner",
+    description: "Input: two numbers",
+    code: `#include <stdio.h>
+
+int maximum(int a, int b) {
+    if (a > b)
+        return a;
+    return b;
+}
+
+int main() {
+    int x, y, big;
+    printf("Enter two numbers:\\n");
+    scanf("%d %d", &x, &y);
+    big = maximum(x, y);
+    printf("Maximum = %d", big);
+    return 0;
+}`
+  },
+  {
+    id: 24,
+    name: "Sum of Squares Using Nested Function Calls",
+    level: "Intermediate",
+    description: "Input: two numbers",
+    code: `#include <stdio.h>
+
+int square(int n) {
+    return n * n;
+}
+
+int sum_of_squares(int a, int b) {
+    int first = square(a);
+    int second = square(b);
+    return first + second;
+}
+
+int main() {
+    int x, y, result;
+    printf("Enter two numbers:\\n");
+    scanf("%d %d", &x, &y);
+    result = sum_of_squares(x, y);
+    printf("Result = %d", result);
+    return 0;
+}`
+  },
+  {
+    id: 25,
+    name: "Global and Local Variables",
+    level: "Intermediate",
+    description: "Input: one number",
+    code: `#include <stdio.h>
+int total = 0;
+
+void add(int value) {
+    int count = 1;
+    total = total + value;
+    count = count + 1;
+}
+
+int main() {
+    int n;
+    printf("Enter a number:\\n");
+    scanf("%d", &n);
+    add(n);
+    add(n);
+    printf("Global total = %d", total);
+    return 0;
+}`
+  },
+  {
+    id: 26,
+    name: "String Length",
+    level: "Beginner",
+    description: "Input: one word (up to 19 letters)",
+    code: `#include <stdio.h>
+
+int main() {
+    char str[50];
+    int length = 0;
+    printf("Enter a word:\\n");
+    scanf("%49s", str);
+    while (str[length] != '\\0')
+        length++;
+    printf("Length = %d", length);
+    return 0;
+}`
+  },
+  {
+    id: 27,
+    name: "String Copy and Compare",
+    level: "Intermediate",
+    description: "Input: two words (up to 19 letters each)",
+    code: `#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char first[50], second[50], copy[50];
+    int result;
+    printf("Enter the first word:\\n");
+    scanf("%49s", first);
+    printf("Enter the second word:\\n");
+    scanf("%49s", second);
+    strcpy(copy, first);
+    result = strcmp(copy, second);
+    printf("Copy = %s\\n", copy);
+    if (result == 0)
+        printf("Same");
+    else
+        printf("Different");
+    return 0;
+}`
+  },
+  {
+    id: 28,
+    name: "Stack",
+    level: "Intermediate",
+    description: "Input: count (1 to 10), then the numbers",
+    code: `#include <stdio.h>
+
+int stack[10];
+int top = -1;
+
+void push(int value) {
+    top++;
+    stack[top] = value;
+}
+
+int pop() {
+    int value = stack[top];
+    top--;
+    return value;
+}
+
+int main() {
+    int n, i, x;
+    printf("Enter the count:\\n");
+    scanf("%d", &n);
+    if (n < 1 || n > 10)
+        return 0;
+    printf("Enter the numbers:\\n");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &x);
+        push(x);
+    }
+    while (top >= 0) {
+        x = pop();
+        printf("%d ", x);
+    }
+    return 0;
+}`
+  },
+  {
+    id: 29,
+    name: "Queue",
+    level: "Intermediate",
+    description: "Input: count (1 to 10), then the numbers",
+    code: `#include <stdio.h>
+
+int queue[10];
+int front = 0;
+int rear = -1;
+
+void enqueue(int value) {
+    rear++;
+    queue[rear] = value;
+}
+
+int dequeue() {
+    int value = queue[front];
+    front++;
+    return value;
+}
+
+int main() {
+    int n, i, x;
+    printf("Enter the count:\\n");
+    scanf("%d", &n);
+    if (n < 1 || n > 10)
+        return 0;
+    printf("Enter the numbers:\\n");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &x);
+        enqueue(x);
+    }
+    while (front <= rear) {
+        x = dequeue();
+        printf("%d ", x);
+    }
     return 0;
 }`
   }

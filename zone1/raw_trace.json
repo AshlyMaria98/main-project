@@ -1,0 +1,3423 @@
+{
+  "program": {
+    "name": "15_bubble_sort.c",
+    "source_lines": [
+      "#include <stdio.h>",
+      "",
+      "int main() {",
+      "    int n, i, j, temp;",
+      "",
+      "    printf(\"Enter the count: \");",
+      "    scanf(\"%d\", &n);",
+      "    if (n < 1 || n > 20) {",
+      "        printf(\"Count must be 1 to 20\");",
+      "        return 0;",
+      "    }",
+      "    int a[n];",
+      "",
+      "    printf(\"Enter the numbers: \");",
+      "    for (i = 0; i < n; i++)",
+      "        scanf(\"%d\", &a[i]);",
+      "",
+      "    for (i = 0; i < n - 1; i++) {",
+      "        for (j = 0; j < n - i - 1; j++) {",
+      "            if (a[j] > a[j + 1]) {",
+      "                temp = a[j];",
+      "                a[j] = a[j + 1];",
+      "                a[j + 1] = temp;",
+      "            }",
+      "        }",
+      "    }",
+      "",
+      "    for (i = 0; i < n; i++)",
+      "        printf(\"%d \", a[i]);",
+      "",
+      "    return 0;",
+      "}"
+    ],
+    "stdin": "4\n4 3 2 1\n",
+    "ast_ref": "15_bubble_sort_ast.json",
+    "symbols_ref": "15_bubble_sort_symbols.json"
+  },
+  "steps": [
+    {
+      "raw": {
+        "n": "0",
+        "i": "0",
+        "j": "0",
+        "temp": "0"
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 1,
+      "line": 3,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {},
+      "stdout_so_far": "",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "0",
+        "i": "0",
+        "j": "0",
+        "temp": "0"
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 2,
+      "line": 3,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {},
+      "stdout_so_far": "",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "0",
+        "i": "0",
+        "j": "0",
+        "temp": "0"
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 3,
+      "line": 6,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "i": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        }
+      },
+      "stdout_so_far": "",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "0",
+        "i": "0",
+        "j": "0",
+        "temp": "0"
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 4,
+      "line": 7,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "i": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        }
+      },
+      "stdout_so_far": "Enter the count: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0"
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 5,
+      "line": 8,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        }
+      },
+      "stdout_so_far": "Enter the count: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0"
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 6,
+      "line": 12,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": "?",
+          "initialized": false
+        }
+      },
+      "stdout_so_far": "Enter the count: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "-9184",
+          "32767",
+          "1431654827",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 7,
+      "line": 14,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": "?",
+          "initialized": false
+        }
+      },
+      "stdout_so_far": "Enter the count: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "-9184",
+          "32767",
+          "1431654827",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 8,
+      "line": 15,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": "?",
+          "initialized": false
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "-9184",
+          "32767",
+          "1431654827",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 9,
+      "line": 16,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": "?",
+          "initialized": false
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "32767",
+          "1431654827",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 10,
+      "line": 15,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "32767",
+            "1431654827",
+            "21845"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "32767",
+          "1431654827",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 11,
+      "line": 16,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "32767",
+            "1431654827",
+            "21845"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "1431654827",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 12,
+      "line": 15,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "1431654827",
+            "21845"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "1431654827",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 13,
+      "line": 16,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "1431654827",
+            "21845"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "2",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 14,
+      "line": 15,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "2",
+            "21845"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "3",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "2",
+          "21845"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 15,
+      "line": 16,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "2",
+            "21845"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "3",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 16,
+      "line": 15,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "4",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 17,
+      "line": 18,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 18,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 19,
+      "line": 20,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "0",
+        "a": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 20,
+      "line": 21,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "?",
+          "initialized": false
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "4",
+        "a": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 21,
+      "line": 22,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "4",
+        "a": [
+          "3",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 22,
+      "line": 23,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "3",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "0",
+        "temp": "4",
+        "a": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 23,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "4",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "1",
+        "temp": "4",
+        "a": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 24,
+      "line": 20,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "4",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "1",
+        "temp": "4",
+        "a": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 25,
+      "line": 21,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "4",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "1",
+        "temp": "4",
+        "a": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 26,
+      "line": 22,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "4",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "1",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "2",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 27,
+      "line": 23,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "2",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "1",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "4",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 28,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "2",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "4",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 29,
+      "line": 20,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "2",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "4",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 30,
+      "line": 21,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "2",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "4",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 31,
+      "line": 22,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "2",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "1",
+          "1"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 32,
+      "line": 23,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "1",
+            "1"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "2",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 33,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "3",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 34,
+      "line": 18,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "3",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 35,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "0",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 36,
+      "line": 20,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "0",
+        "temp": "4",
+        "a": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 37,
+      "line": 21,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "0",
+        "temp": "3",
+        "a": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 38,
+      "line": 22,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "0",
+        "temp": "3",
+        "a": [
+          "2",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 39,
+      "line": 23,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "2",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "0",
+        "temp": "3",
+        "a": [
+          "2",
+          "3",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 40,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "3",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "1",
+        "temp": "3",
+        "a": [
+          "2",
+          "3",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 41,
+      "line": 20,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "3",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "1",
+        "temp": "3",
+        "a": [
+          "2",
+          "3",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 42,
+      "line": 21,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "3",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "1",
+        "temp": "3",
+        "a": [
+          "2",
+          "3",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 43,
+      "line": 22,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "3",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "1",
+        "temp": "3",
+        "a": [
+          "2",
+          "1",
+          "1",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 44,
+      "line": 23,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "1",
+            "1",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "1",
+        "temp": "3",
+        "a": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 45,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "2",
+        "temp": "3",
+        "a": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 46,
+      "line": 18,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "2",
+        "temp": "3",
+        "a": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 47,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "0",
+        "temp": "3",
+        "a": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 48,
+      "line": 20,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "0",
+        "temp": "3",
+        "a": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 49,
+      "line": 21,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "0",
+        "temp": "2",
+        "a": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 50,
+      "line": 22,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "0",
+        "temp": "2",
+        "a": [
+          "1",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 51,
+      "line": 23,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "1",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "0",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 52,
+      "line": 19,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 53,
+      "line": 18,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "3",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 54,
+      "line": 28,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 55,
+      "line": 29,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "0",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 56,
+      "line": 28,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "0",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 57,
+      "line": 29,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "1",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 58,
+      "line": 28,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 2 ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 59,
+      "line": 29,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 2 ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "2",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 60,
+      "line": 28,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 2 3 ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "3",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 61,
+      "line": 29,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 2 3 ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "3",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 62,
+      "line": 28,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "3",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 2 3 4 ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "4",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 63,
+      "line": 31,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 2 3 4 ",
+      "stdin_consumed": ""
+    },
+    {
+      "raw": {
+        "n": "4",
+        "i": "4",
+        "j": "1",
+        "temp": "2",
+        "a": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "call_stack": [
+        "main"
+      ],
+      "step": 64,
+      "line": 32,
+      "function": "main",
+      "frame_depth": 1,
+      "variables": {
+        "n": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "i": {
+          "type": "int",
+          "value": "4",
+          "initialized": true
+        },
+        "j": {
+          "type": "int",
+          "value": "1",
+          "initialized": true
+        },
+        "temp": {
+          "type": "int",
+          "value": "2",
+          "initialized": true
+        },
+        "a": {
+          "type": "int [variable length]",
+          "value": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "initialized": true
+        }
+      },
+      "stdout_so_far": "Enter the count: Enter the numbers: 1 2 3 4 ",
+      "stdin_consumed": ""
+    }
+  ],
+  "termination": {
+    "status": "normal",
+    "exit_code": 0,
+    "signal": null,
+    "message": ""
+  },
+  "stdout_final": "Enter the count: Enter the numbers: 1 2 3 4 "
+}

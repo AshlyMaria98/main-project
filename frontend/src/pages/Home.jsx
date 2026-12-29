@@ -1,5 +1,6 @@
 
 import "../App.css";
+import TypingCode from "../components/TypingCode";
 
 function Home({ onStart }) {
   return (
@@ -30,19 +31,7 @@ function Home({ onStart }) {
 
         <div className="code-card">
           <div className="code-header">sample.c</div>
-          <pre>
-{`#include <stdio.h>
-
-int main() {
-    int a = 10;
-    int b = 20;
-    int sum = a + b;
-
-    printf("%d", sum);
-
-    return 0;
-}`}
-          </pre>
+          <TypingCode />
         </div>
       </section>
 
