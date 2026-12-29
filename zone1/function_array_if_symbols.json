@@ -1,0 +1,28 @@
+{
+  "add": {
+    "line": 2,
+    "variables": [],
+    "assigned_on": {}
+  },
+  "main": {
+    "line": 5,
+    "variables": [
+      {
+        "name": "arr",
+        "line": 6
+      },
+      {
+        "name": "r",
+        "line": 7
+      }
+    ],
+    "assigned_on": {
+      "arr": [
+        6
+      ],
+      "r": [
+        7
+      ]
+    }
+  }
+}

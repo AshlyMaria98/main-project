@@ -1,15 +1,13 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg: #090e1a; --surface: #111a2c; --raised: #19243a; --line: #243250;
+  --text: #e8eefb; --muted: #94a3c3; --accent: #3b82f6; --cyan: #22d3ee; --green: #5eead4;
+  --mono: "JetBrains Mono", Consolas, monospace;
 }
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  font-family: Arial, sans-serif;
-  background: #0b1220;
-  color: white;
+  font-family: Inter, "Segoe UI", sans-serif; line-height: 1.5; color: var(--text);
+  background: radial-gradient(1100px 500px at 80% -10%, #15264a 0%, transparent 60%), var(--bg) fixed;
 }
-
-button {
-  font-family: inherit;
-}
+button, input, select, textarea { font-family: inherit; }
+pre, code, textarea { font-family: var(--mono); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }

@@ -1,0 +1,58 @@
+{
+  "enqueue": {
+    "line": 7,
+    "variables": [],
+    "assigned_on": {
+      "queue": [
+        9
+      ]
+    }
+  },
+  "dequeue": {
+    "line": 12,
+    "variables": [
+      {
+        "name": "value",
+        "line": 13,
+        "vla": false
+      }
+    ],
+    "assigned_on": {
+      "value": [
+        13
+      ]
+    }
+  },
+  "main": {
+    "line": 18,
+    "variables": [
+      {
+        "name": "n",
+        "line": 19,
+        "vla": false
+      },
+      {
+        "name": "i",
+        "line": 19,
+        "vla": false
+      },
+      {
+        "name": "x",
+        "line": 19,
+        "vla": false
+      }
+    ],
+    "assigned_on": {
+      "n": [
+        21
+      ],
+      "i": [
+        25
+      ],
+      "x": [
+        26,
+        30
+      ]
+    }
+  }
+}

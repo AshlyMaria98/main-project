@@ -1,11 +1,11 @@
-
-
 import { useState } from "react";
 
 import Home from "./pages/Home";
 import ProgramChoice from "./pages/ProgramChoice";
 import CodeEditor from "./pages/CodeEditor";
 import ProgramsLibrary from "./pages/ProgramsLibrary";
+import Background from "./components/Background";
+import ThemeToggle from "./components/ThemeToggle";
 
 function App() {
   const [page, setPage] = useState("home");
@@ -13,6 +13,9 @@ function App() {
 
   return (
     <div>
+      <Background calm={page === "editor"} />
+      <ThemeToggle />
+
       {page === "home" && (
         <Home onStart={() => setPage("choose")} />
       )}

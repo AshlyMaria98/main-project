@@ -1,0 +1,982 @@
+{
+  "node": "FileAST",
+  "children": [
+    {
+      "node": "FuncDef",
+      "line": 3,
+      "children": [
+        {
+          "node": "Decl",
+          "name": "main",
+          "quals": [],
+          "align": [],
+          "storage": [],
+          "funcspec": [],
+          "line": 3,
+          "children": [
+            {
+              "node": "FuncDecl",
+              "line": 3,
+              "children": [
+                {
+                  "node": "TypeDecl",
+                  "declname": "main",
+                  "quals": [],
+                  "align": null,
+                  "line": 3,
+                  "children": [
+                    {
+                      "node": "IdentifierType",
+                      "names": [
+                        "int"
+                      ],
+                      "line": 3,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": "Compound",
+          "line": 3,
+          "children": [
+            {
+              "node": "Decl",
+              "name": "n",
+              "quals": [],
+              "align": [],
+              "storage": [],
+              "funcspec": [],
+              "line": 4,
+              "children": [
+                {
+                  "node": "TypeDecl",
+                  "declname": "n",
+                  "quals": [],
+                  "align": null,
+                  "line": 4,
+                  "children": [
+                    {
+                      "node": "IdentifierType",
+                      "names": [
+                        "int"
+                      ],
+                      "line": 4,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "Decl",
+              "name": "i",
+              "quals": [],
+              "align": [],
+              "storage": [],
+              "funcspec": [],
+              "line": 4,
+              "children": [
+                {
+                  "node": "TypeDecl",
+                  "declname": "i",
+                  "quals": [],
+                  "align": null,
+                  "line": 4,
+                  "children": [
+                    {
+                      "node": "IdentifierType",
+                      "names": [
+                        "int"
+                      ],
+                      "line": 4,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "Decl",
+              "name": "j",
+              "quals": [],
+              "align": [],
+              "storage": [],
+              "funcspec": [],
+              "line": 4,
+              "children": [
+                {
+                  "node": "TypeDecl",
+                  "declname": "j",
+                  "quals": [],
+                  "align": null,
+                  "line": 4,
+                  "children": [
+                    {
+                      "node": "IdentifierType",
+                      "names": [
+                        "int"
+                      ],
+                      "line": 4,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "Decl",
+              "name": "temp",
+              "quals": [],
+              "align": [],
+              "storage": [],
+              "funcspec": [],
+              "line": 4,
+              "children": [
+                {
+                  "node": "TypeDecl",
+                  "declname": "temp",
+                  "quals": [],
+                  "align": null,
+                  "line": 4,
+                  "children": [
+                    {
+                      "node": "IdentifierType",
+                      "names": [
+                        "int"
+                      ],
+                      "line": 4,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "FuncCall",
+              "line": 6,
+              "children": [
+                {
+                  "node": "ID",
+                  "name": "printf",
+                  "line": 6,
+                  "children": []
+                },
+                {
+                  "node": "ExprList",
+                  "line": 6,
+                  "children": [
+                    {
+                      "node": "Constant",
+                      "type": "string",
+                      "value": "\"Enter the count: \"",
+                      "line": 6,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "FuncCall",
+              "line": 7,
+              "children": [
+                {
+                  "node": "ID",
+                  "name": "scanf",
+                  "line": 7,
+                  "children": []
+                },
+                {
+                  "node": "ExprList",
+                  "line": 7,
+                  "children": [
+                    {
+                      "node": "Constant",
+                      "type": "string",
+                      "value": "\"%d\"",
+                      "line": 7,
+                      "children": []
+                    },
+                    {
+                      "node": "UnaryOp",
+                      "op": "&",
+                      "line": 7,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "n",
+                          "line": 7,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "If",
+              "line": 8,
+              "children": [
+                {
+                  "node": "BinaryOp",
+                  "op": "||",
+                  "line": 8,
+                  "children": [
+                    {
+                      "node": "BinaryOp",
+                      "op": "<",
+                      "line": 8,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "n",
+                          "line": 8,
+                          "children": []
+                        },
+                        {
+                          "node": "Constant",
+                          "type": "int",
+                          "value": "1",
+                          "line": 8,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "node": "BinaryOp",
+                      "op": ">",
+                      "line": 8,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "n",
+                          "line": 8,
+                          "children": []
+                        },
+                        {
+                          "node": "Constant",
+                          "type": "int",
+                          "value": "20",
+                          "line": 8,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "node": "Compound",
+                  "line": 8,
+                  "children": [
+                    {
+                      "node": "FuncCall",
+                      "line": 9,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "printf",
+                          "line": 9,
+                          "children": []
+                        },
+                        {
+                          "node": "ExprList",
+                          "line": 9,
+                          "children": [
+                            {
+                              "node": "Constant",
+                              "type": "string",
+                              "value": "\"Count must be 1 to 20\"",
+                              "line": 9,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "node": "Return",
+                      "line": 10,
+                      "children": [
+                        {
+                          "node": "Constant",
+                          "type": "int",
+                          "value": "0",
+                          "line": 10,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "Decl",
+              "name": "a",
+              "quals": [],
+              "align": [],
+              "storage": [],
+              "funcspec": [],
+              "line": 12,
+              "children": [
+                {
+                  "node": "ArrayDecl",
+                  "dim_quals": [],
+                  "line": 12,
+                  "children": [
+                    {
+                      "node": "TypeDecl",
+                      "declname": "a",
+                      "quals": [],
+                      "align": null,
+                      "line": 12,
+                      "children": [
+                        {
+                          "node": "IdentifierType",
+                          "names": [
+                            "int"
+                          ],
+                          "line": 12,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "node": "ID",
+                      "name": "n",
+                      "line": 12,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "FuncCall",
+              "line": 14,
+              "children": [
+                {
+                  "node": "ID",
+                  "name": "printf",
+                  "line": 14,
+                  "children": []
+                },
+                {
+                  "node": "ExprList",
+                  "line": 14,
+                  "children": [
+                    {
+                      "node": "Constant",
+                      "type": "string",
+                      "value": "\"Enter the numbers: \"",
+                      "line": 14,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "For",
+              "line": 15,
+              "children": [
+                {
+                  "node": "Assignment",
+                  "op": "=",
+                  "line": 15,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 15,
+                      "children": []
+                    },
+                    {
+                      "node": "Constant",
+                      "type": "int",
+                      "value": "0",
+                      "line": 15,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "BinaryOp",
+                  "op": "<",
+                  "line": 15,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 15,
+                      "children": []
+                    },
+                    {
+                      "node": "ID",
+                      "name": "n",
+                      "line": 15,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "UnaryOp",
+                  "op": "p++",
+                  "line": 15,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 15,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "FuncCall",
+                  "line": 16,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "scanf",
+                      "line": 16,
+                      "children": []
+                    },
+                    {
+                      "node": "ExprList",
+                      "line": 16,
+                      "children": [
+                        {
+                          "node": "Constant",
+                          "type": "string",
+                          "value": "\"%d\"",
+                          "line": 16,
+                          "children": []
+                        },
+                        {
+                          "node": "UnaryOp",
+                          "op": "&",
+                          "line": 16,
+                          "children": [
+                            {
+                              "node": "ArrayRef",
+                              "line": 16,
+                              "children": [
+                                {
+                                  "node": "ID",
+                                  "name": "a",
+                                  "line": 16,
+                                  "children": []
+                                },
+                                {
+                                  "node": "ID",
+                                  "name": "i",
+                                  "line": 16,
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "For",
+              "line": 18,
+              "children": [
+                {
+                  "node": "Assignment",
+                  "op": "=",
+                  "line": 18,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 18,
+                      "children": []
+                    },
+                    {
+                      "node": "Constant",
+                      "type": "int",
+                      "value": "0",
+                      "line": 18,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "BinaryOp",
+                  "op": "<",
+                  "line": 18,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 18,
+                      "children": []
+                    },
+                    {
+                      "node": "BinaryOp",
+                      "op": "-",
+                      "line": 18,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "n",
+                          "line": 18,
+                          "children": []
+                        },
+                        {
+                          "node": "Constant",
+                          "type": "int",
+                          "value": "1",
+                          "line": 18,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "node": "UnaryOp",
+                  "op": "p++",
+                  "line": 18,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 18,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "Compound",
+                  "line": 18,
+                  "children": [
+                    {
+                      "node": "For",
+                      "line": 19,
+                      "children": [
+                        {
+                          "node": "Assignment",
+                          "op": "=",
+                          "line": 19,
+                          "children": [
+                            {
+                              "node": "ID",
+                              "name": "j",
+                              "line": 19,
+                              "children": []
+                            },
+                            {
+                              "node": "Constant",
+                              "type": "int",
+                              "value": "0",
+                              "line": 19,
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "node": "BinaryOp",
+                          "op": "<",
+                          "line": 19,
+                          "children": [
+                            {
+                              "node": "ID",
+                              "name": "j",
+                              "line": 19,
+                              "children": []
+                            },
+                            {
+                              "node": "BinaryOp",
+                              "op": "-",
+                              "line": 19,
+                              "children": [
+                                {
+                                  "node": "BinaryOp",
+                                  "op": "-",
+                                  "line": 19,
+                                  "children": [
+                                    {
+                                      "node": "ID",
+                                      "name": "n",
+                                      "line": 19,
+                                      "children": []
+                                    },
+                                    {
+                                      "node": "ID",
+                                      "name": "i",
+                                      "line": 19,
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "node": "Constant",
+                                  "type": "int",
+                                  "value": "1",
+                                  "line": 19,
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "node": "UnaryOp",
+                          "op": "p++",
+                          "line": 19,
+                          "children": [
+                            {
+                              "node": "ID",
+                              "name": "j",
+                              "line": 19,
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "node": "Compound",
+                          "line": 19,
+                          "children": [
+                            {
+                              "node": "If",
+                              "line": 20,
+                              "children": [
+                                {
+                                  "node": "BinaryOp",
+                                  "op": ">",
+                                  "line": 20,
+                                  "children": [
+                                    {
+                                      "node": "ArrayRef",
+                                      "line": 20,
+                                      "children": [
+                                        {
+                                          "node": "ID",
+                                          "name": "a",
+                                          "line": 20,
+                                          "children": []
+                                        },
+                                        {
+                                          "node": "ID",
+                                          "name": "j",
+                                          "line": 20,
+                                          "children": []
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "node": "ArrayRef",
+                                      "line": 20,
+                                      "children": [
+                                        {
+                                          "node": "ID",
+                                          "name": "a",
+                                          "line": 20,
+                                          "children": []
+                                        },
+                                        {
+                                          "node": "BinaryOp",
+                                          "op": "+",
+                                          "line": 20,
+                                          "children": [
+                                            {
+                                              "node": "ID",
+                                              "name": "j",
+                                              "line": 20,
+                                              "children": []
+                                            },
+                                            {
+                                              "node": "Constant",
+                                              "type": "int",
+                                              "value": "1",
+                                              "line": 20,
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "node": "Compound",
+                                  "line": 20,
+                                  "children": [
+                                    {
+                                      "node": "Assignment",
+                                      "op": "=",
+                                      "line": 21,
+                                      "children": [
+                                        {
+                                          "node": "ID",
+                                          "name": "temp",
+                                          "line": 21,
+                                          "children": []
+                                        },
+                                        {
+                                          "node": "ArrayRef",
+                                          "line": 21,
+                                          "children": [
+                                            {
+                                              "node": "ID",
+                                              "name": "a",
+                                              "line": 21,
+                                              "children": []
+                                            },
+                                            {
+                                              "node": "ID",
+                                              "name": "j",
+                                              "line": 21,
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "node": "Assignment",
+                                      "op": "=",
+                                      "line": 22,
+                                      "children": [
+                                        {
+                                          "node": "ArrayRef",
+                                          "line": 22,
+                                          "children": [
+                                            {
+                                              "node": "ID",
+                                              "name": "a",
+                                              "line": 22,
+                                              "children": []
+                                            },
+                                            {
+                                              "node": "ID",
+                                              "name": "j",
+                                              "line": 22,
+                                              "children": []
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "node": "ArrayRef",
+                                          "line": 22,
+                                          "children": [
+                                            {
+                                              "node": "ID",
+                                              "name": "a",
+                                              "line": 22,
+                                              "children": []
+                                            },
+                                            {
+                                              "node": "BinaryOp",
+                                              "op": "+",
+                                              "line": 22,
+                                              "children": [
+                                                {
+                                                  "node": "ID",
+                                                  "name": "j",
+                                                  "line": 22,
+                                                  "children": []
+                                                },
+                                                {
+                                                  "node": "Constant",
+                                                  "type": "int",
+                                                  "value": "1",
+                                                  "line": 22,
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "node": "Assignment",
+                                      "op": "=",
+                                      "line": 23,
+                                      "children": [
+                                        {
+                                          "node": "ArrayRef",
+                                          "line": 23,
+                                          "children": [
+                                            {
+                                              "node": "ID",
+                                              "name": "a",
+                                              "line": 23,
+                                              "children": []
+                                            },
+                                            {
+                                              "node": "BinaryOp",
+                                              "op": "+",
+                                              "line": 23,
+                                              "children": [
+                                                {
+                                                  "node": "ID",
+                                                  "name": "j",
+                                                  "line": 23,
+                                                  "children": []
+                                                },
+                                                {
+                                                  "node": "Constant",
+                                                  "type": "int",
+                                                  "value": "1",
+                                                  "line": 23,
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "node": "ID",
+                                          "name": "temp",
+                                          "line": 23,
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "For",
+              "line": 28,
+              "children": [
+                {
+                  "node": "Assignment",
+                  "op": "=",
+                  "line": 28,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 28,
+                      "children": []
+                    },
+                    {
+                      "node": "Constant",
+                      "type": "int",
+                      "value": "0",
+                      "line": 28,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "BinaryOp",
+                  "op": "<",
+                  "line": 28,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 28,
+                      "children": []
+                    },
+                    {
+                      "node": "ID",
+                      "name": "n",
+                      "line": 28,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "UnaryOp",
+                  "op": "p++",
+                  "line": 28,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "i",
+                      "line": 28,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "FuncCall",
+                  "line": 29,
+                  "children": [
+                    {
+                      "node": "ID",
+                      "name": "printf",
+                      "line": 29,
+                      "children": []
+                    },
+                    {
+                      "node": "ExprList",
+                      "line": 29,
+                      "children": [
+                        {
+                          "node": "Constant",
+                          "type": "string",
+                          "value": "\"%d \"",
+                          "line": 29,
+                          "children": []
+                        },
+                        {
+                          "node": "ArrayRef",
+                          "line": 29,
+                          "children": [
+                            {
+                              "node": "ID",
+                              "name": "a",
+                              "line": 29,
+                              "children": []
+                            },
+                            {
+                              "node": "ID",
+                              "name": "i",
+                              "line": 29,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "Return",
+              "line": 31,
+              "children": [
+                {
+                  "node": "Constant",
+                  "type": "int",
+                  "value": "0",
+                  "line": 31,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
