@@ -1,0 +1,31 @@
+{
+  "main": {
+    "line": 2,
+    "variables": [
+      {
+        "name": "a",
+        "line": 3
+      },
+      {
+        "name": "i",
+        "line": 4
+      },
+      {
+        "name": "max",
+        "line": 4
+      }
+    ],
+    "assigned_on": {
+      "a": [
+        3
+      ],
+      "max": [
+        5,
+        8
+      ],
+      "i": [
+        6
+      ]
+    }
+  }
+}

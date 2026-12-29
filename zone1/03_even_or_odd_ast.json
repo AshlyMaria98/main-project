@@ -1,0 +1,257 @@
+{
+  "node": "FileAST",
+  "children": [
+    {
+      "node": "FuncDef",
+      "line": 3,
+      "children": [
+        {
+          "node": "Decl",
+          "name": "main",
+          "quals": [],
+          "align": [],
+          "storage": [],
+          "funcspec": [],
+          "line": 3,
+          "children": [
+            {
+              "node": "FuncDecl",
+              "line": 3,
+              "children": [
+                {
+                  "node": "TypeDecl",
+                  "declname": "main",
+                  "quals": [],
+                  "align": null,
+                  "line": 3,
+                  "children": [
+                    {
+                      "node": "IdentifierType",
+                      "names": [
+                        "int"
+                      ],
+                      "line": 3,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": "Compound",
+          "line": 3,
+          "children": [
+            {
+              "node": "Decl",
+              "name": "num",
+              "quals": [],
+              "align": [],
+              "storage": [],
+              "funcspec": [],
+              "line": 4,
+              "children": [
+                {
+                  "node": "TypeDecl",
+                  "declname": "num",
+                  "quals": [],
+                  "align": null,
+                  "line": 4,
+                  "children": [
+                    {
+                      "node": "IdentifierType",
+                      "names": [
+                        "int"
+                      ],
+                      "line": 4,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "FuncCall",
+              "line": 5,
+              "children": [
+                {
+                  "node": "ID",
+                  "name": "printf",
+                  "line": 5,
+                  "children": []
+                },
+                {
+                  "node": "ExprList",
+                  "line": 5,
+                  "children": [
+                    {
+                      "node": "Constant",
+                      "type": "string",
+                      "value": "\"Enter a number: \"",
+                      "line": 5,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "FuncCall",
+              "line": 6,
+              "children": [
+                {
+                  "node": "ID",
+                  "name": "scanf",
+                  "line": 6,
+                  "children": []
+                },
+                {
+                  "node": "ExprList",
+                  "line": 6,
+                  "children": [
+                    {
+                      "node": "Constant",
+                      "type": "string",
+                      "value": "\"%d\"",
+                      "line": 6,
+                      "children": []
+                    },
+                    {
+                      "node": "UnaryOp",
+                      "op": "&",
+                      "line": 6,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "num",
+                          "line": 6,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "If",
+              "line": 8,
+              "children": [
+                {
+                  "node": "BinaryOp",
+                  "op": "==",
+                  "line": 8,
+                  "children": [
+                    {
+                      "node": "BinaryOp",
+                      "op": "%",
+                      "line": 8,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "num",
+                          "line": 8,
+                          "children": []
+                        },
+                        {
+                          "node": "Constant",
+                          "type": "int",
+                          "value": "2",
+                          "line": 8,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "node": "Constant",
+                      "type": "int",
+                      "value": "0",
+                      "line": 8,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node": "Compound",
+                  "line": 8,
+                  "children": [
+                    {
+                      "node": "FuncCall",
+                      "line": 9,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "printf",
+                          "line": 9,
+                          "children": []
+                        },
+                        {
+                          "node": "ExprList",
+                          "line": 9,
+                          "children": [
+                            {
+                              "node": "Constant",
+                              "type": "string",
+                              "value": "\"Even\"",
+                              "line": 9,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "node": "Compound",
+                  "line": 10,
+                  "children": [
+                    {
+                      "node": "FuncCall",
+                      "line": 11,
+                      "children": [
+                        {
+                          "node": "ID",
+                          "name": "printf",
+                          "line": 11,
+                          "children": []
+                        },
+                        {
+                          "node": "ExprList",
+                          "line": 11,
+                          "children": [
+                            {
+                              "node": "Constant",
+                              "type": "string",
+                              "value": "\"Odd\"",
+                              "line": 11,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "Return",
+              "line": 14,
+              "children": [
+                {
+                  "node": "Constant",
+                  "type": "int",
+                  "value": "0",
+                  "line": 14,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

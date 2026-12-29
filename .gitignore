@@ -6,3 +6,23 @@ frontend/node_modules/
 frontend/dist/
 .env
 
+
+venv/
+node_modules/
+__pycache__/
+zone1.zip
+zone1/output/
+zone1/zone2_files/
+zone1/zone2_traces.zip
+zone1/theme_update/
+zone1/frontend_update/
+
+venv/
+node_modules/
+__pycache__/
+zone1.zip
+zone1/output/
+zone1/zone2_files/
+zone1/zone2_traces.zip
+zone1/theme_update/
+zone1/frontend_update/

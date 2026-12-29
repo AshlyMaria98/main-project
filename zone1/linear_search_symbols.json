@@ -1,0 +1,38 @@
+{
+  "main": {
+    "line": 2,
+    "variables": [
+      {
+        "name": "a",
+        "line": 3
+      },
+      {
+        "name": "key",
+        "line": 4
+      },
+      {
+        "name": "i",
+        "line": 4
+      },
+      {
+        "name": "found",
+        "line": 4
+      }
+    ],
+    "assigned_on": {
+      "a": [
+        3
+      ],
+      "found": [
+        4,
+        8
+      ],
+      "key": [
+        5
+      ],
+      "i": [
+        6
+      ]
+    }
+  }
+}

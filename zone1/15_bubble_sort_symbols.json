@@ -1,0 +1,53 @@
+{
+  "main": {
+    "line": 3,
+    "variables": [
+      {
+        "name": "n",
+        "line": 4,
+        "vla": false
+      },
+      {
+        "name": "i",
+        "line": 4,
+        "vla": false
+      },
+      {
+        "name": "j",
+        "line": 4,
+        "vla": false
+      },
+      {
+        "name": "temp",
+        "line": 4,
+        "vla": false
+      },
+      {
+        "name": "a",
+        "line": 12,
+        "vla": true
+      }
+    ],
+    "assigned_on": {
+      "n": [
+        7
+      ],
+      "i": [
+        15,
+        18,
+        28
+      ],
+      "a": [
+        16,
+        22,
+        23
+      ],
+      "j": [
+        19
+      ],
+      "temp": [
+        21
+      ]
+    }
+  }
+}
