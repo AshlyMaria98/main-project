@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "add_using_function", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "", "int add(int a, int b) {", "    int result = a + b;", "    return result;", "}", "", "int main() {", "    int x, y, total;", "    scanf(\"%d %d\", &x, &y);", "    total = add(x, y);", "    printf(\"Sum = %d\", total);", "    return 0;", "}"]},
+ "stdin": "3 4\n",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "symbol_table_add_using_function.json",
+ "symbol_table": {"variables": [{"name": "a", "data_type": "int", "scope": "local", "function": "add", "declared_line": 3, "is_parameter": true}, {"name": "b", "data_type": "int", "scope": "local", "function": "add", "declared_line": 3, "is_parameter": true}, {"name": "result", "data_type": "int", "scope": "local", "function": "add", "declared_line": 4, "is_parameter": false}, {"name": "total", "data_type": "int", "scope": "local", "function": "main", "declared_line": 9, "is_parameter": false}, {"name": "x", "data_type": "int", "scope": "local", "function": "main", "declared_line": 9, "is_parameter": false}, {"name": "y", "data_type": "int", "scope": "local", "function": "main", "declared_line": 9, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 8}, {"name": "add", "return_type": "int", "line": 3}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 8, "function": "main", "call_stack": ["main"], "variables": {"x": "32767", "y": "-25920", "total": "32767"}, "stdout": ""},
+  {"step": 2, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"x": "32767", "y": "-25920", "total": "32767"}, "stdout": ""},
+  {"step": 3, "line": 11, "function": "main", "call_stack": ["main"], "variables": {"x": "3", "y": "4", "total": "32767"}, "stdout": ""},
+  {"step": 4, "line": 4, "function": "add", "call_stack": ["main", "add"], "variables": {"a": "3", "b": "4", "result": "0"}, "stdout": ""},
+  {"step": 5, "line": 5, "function": "add", "call_stack": ["main", "add"], "variables": {"a": "3", "b": "4", "result": "7"}, "stdout": ""},
+  {"step": 6, "line": 6, "function": "add", "call_stack": ["main", "add"], "variables": {"a": "3", "b": "4", "result": "7"}, "stdout": ""},
+  {"step": 7, "line": 12, "function": "main", "call_stack": ["main"], "variables": {"x": "3", "y": "4", "total": "7"}, "stdout": "", "returned": {"function": "add", "value": "7"}},
+  {"step": 8, "line": 13, "function": "main", "call_stack": ["main"], "variables": {"x": "3", "y": "4", "total": "7"}, "stdout": "Sum = 7"},
+  {"step": 9, "line": 14, "function": "main", "call_stack": ["main"], "variables": {"x": "3", "y": "4", "total": "7"}, "stdout": "Sum = 7"}
+ ],
+ "stdout_final": "Sum = 7",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

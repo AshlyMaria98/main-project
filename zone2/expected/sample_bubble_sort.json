@@ -1,0 +1,2764 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "program_name": "bubble_sort",
+    "language": "C",
+    "source_lines": [
+      "#include <stdio.h>",
+      "",
+      "int main() {",
+      "    int a[100], n, i, j, temp;",
+      "",
+      "    scanf(\"%d\", &n);",
+      "",
+      "    for (i = 0; i < n; i++)",
+      "        scanf(\"%d\", &a[i]);",
+      "",
+      "    for (i = 0; i < n - 1; i++) {",
+      "        for (j = 0; j < n - i - 1; j++) {",
+      "            if (a[j] > a[j + 1]) {",
+      "                temp = a[j];",
+      "                a[j] = a[j + 1];",
+      "                a[j + 1] = temp;",
+      "            }",
+      "        }",
+      "    }",
+      "",
+      "    for (i = 0; i < n; i++)",
+      "        printf(\"%d \", a[i]);",
+      "",
+      "    return 0;",
+      "}"
+    ],
+    "stdin": "3\n3 1 2",
+    "total_events": 51,
+    "status": "completed",
+    "error_message": null,
+    "variables": [
+      {
+        "name": "a",
+        "data_type": "int[100]",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 4,
+        "variable_id": "main::a"
+      },
+      {
+        "name": "n",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 4,
+        "variable_id": "main::n"
+      },
+      {
+        "name": "i",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 4,
+        "variable_id": "main::i"
+      },
+      {
+        "name": "j",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 4,
+        "variable_id": "main::j"
+      },
+      {
+        "name": "temp",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 4,
+        "variable_id": "main::temp"
+      }
+    ]
+  },
+  "events": [
+    {
+      "step": 1,
+      "line": 3,
+      "source_text": "int main() {",
+      "event_type": "program_start",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {},
+      "state_after": {},
+      "state_by_id": {},
+      "variable_id": null,
+      "explanation": "The program starts running at main."
+    },
+    {
+      "step": 2,
+      "line": 4,
+      "source_text": "int a[100], n, i, j, temp;",
+      "event_type": "array_declaration",
+      "name": "a",
+      "data_type": "int[100]",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "size": 100,
+        "array_state": [],
+        "initialized_indices": []
+      },
+      "state_after": {
+        "a": []
+      },
+      "state_by_id": {
+        "main::a": []
+      },
+      "variable_id": "main::a",
+      "explanation": "The array a is declared with room for 100 elements, numbered 0 to 99; no element has a value yet."
+    },
+    {
+      "step": 3,
+      "line": 4,
+      "source_text": "int a[100], n, i, j, temp;",
+      "event_type": "variable_declaration",
+      "name": "n",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "?",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": false
+      },
+      "state_after": {
+        "a": [],
+        "n": "?"
+      },
+      "state_by_id": {
+        "main::a": [],
+        "main::n": "?"
+      },
+      "variable_id": "main::n",
+      "explanation": "The variable n is declared as int (a whole number); it has no value yet, so it shows ?."
+    },
+    {
+      "step": 4,
+      "line": 4,
+      "source_text": "int a[100], n, i, j, temp;",
+      "event_type": "variable_declaration",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "?",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": false
+      },
+      "state_after": {
+        "a": [],
+        "n": "?",
+        "i": "?"
+      },
+      "state_by_id": {
+        "main::a": [],
+        "main::n": "?",
+        "main::i": "?"
+      },
+      "variable_id": "main::i",
+      "explanation": "The variable i is declared as int (a whole number); it has no value yet, so it shows ?."
+    },
+    {
+      "step": 5,
+      "line": 4,
+      "source_text": "int a[100], n, i, j, temp;",
+      "event_type": "variable_declaration",
+      "name": "j",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "?",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": false
+      },
+      "state_after": {
+        "a": [],
+        "n": "?",
+        "i": "?",
+        "j": "?"
+      },
+      "state_by_id": {
+        "main::a": [],
+        "main::n": "?",
+        "main::i": "?",
+        "main::j": "?"
+      },
+      "variable_id": "main::j",
+      "explanation": "The variable j is declared as int (a whole number); it has no value yet, so it shows ?."
+    },
+    {
+      "step": 6,
+      "line": 4,
+      "source_text": "int a[100], n, i, j, temp;",
+      "event_type": "variable_declaration",
+      "name": "temp",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "?",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": false
+      },
+      "state_after": {
+        "a": [],
+        "n": "?",
+        "i": "?",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [],
+        "main::n": "?",
+        "main::i": "?",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::temp",
+      "explanation": "The variable temp is declared as int (a whole number); it has no value yet, so it shows ?."
+    },
+    {
+      "step": 7,
+      "line": 6,
+      "source_text": "scanf(\"%d\", &n);",
+      "event_type": "input_read",
+      "name": "n",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "3",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "function": "scanf",
+        "format": "%d",
+        "raw_input": "3"
+      },
+      "state_after": {
+        "a": [],
+        "n": "3",
+        "i": "?",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [],
+        "main::n": "3",
+        "main::i": "?",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::n",
+      "explanation": "scanf reads 3 from the input and stores it in n."
+    },
+    {
+      "step": 8,
+      "line": 8,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "0",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "expression": "i = 0"
+      },
+      "state_after": {
+        "a": [],
+        "n": "3",
+        "i": "0",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from ? to 0 by i = 0."
+    },
+    {
+      "step": 9,
+      "line": 8,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 1,
+        "condition": "i < n",
+        "result": true,
+        "loop_id": "loop_8"
+      },
+      "state_after": {
+        "a": [],
+        "n": "3",
+        "i": "0",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": null,
+      "explanation": "Round 1 of the for loop starts because i < n is true."
+    },
+    {
+      "step": 10,
+      "line": 9,
+      "source_text": "scanf(\"%d\", &a[i]);",
+      "event_type": "input_read",
+      "name": "a[0]",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "3",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "function": "scanf",
+        "format": "%d",
+        "raw_input": "3",
+        "array_name": "a",
+        "index": 0,
+        "array_state": [
+          "3"
+        ]
+      },
+      "state_after": {
+        "a": [
+          "3"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::a",
+      "explanation": "scanf reads 3 from the input and stores it in a[0]."
+    },
+    {
+      "step": 11,
+      "line": 8,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "0",
+      "new_value": "1",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "a": [
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 0 to 1 by i++."
+    },
+    {
+      "step": 12,
+      "line": 8,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 2,
+        "condition": "i < n",
+        "result": true,
+        "loop_id": "loop_8"
+      },
+      "state_after": {
+        "a": [
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": null,
+      "explanation": "Round 2 of the for loop starts because i < n is true."
+    },
+    {
+      "step": 13,
+      "line": 9,
+      "source_text": "scanf(\"%d\", &a[i]);",
+      "event_type": "input_read",
+      "name": "a[1]",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "1",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "function": "scanf",
+        "format": "%d",
+        "raw_input": "1",
+        "array_name": "a",
+        "index": 1,
+        "array_state": [
+          "3",
+          "1"
+        ]
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::a",
+      "explanation": "scanf reads 1 from the input and stores it in a[1]."
+    },
+    {
+      "step": 14,
+      "line": 8,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "1",
+      "new_value": "2",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1"
+        ],
+        "n": "3",
+        "i": "2",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1"
+        ],
+        "main::n": "3",
+        "main::i": "2",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 1 to 2 by i++."
+    },
+    {
+      "step": 15,
+      "line": 8,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 3,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 3,
+        "condition": "i < n",
+        "result": true,
+        "loop_id": "loop_8"
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1"
+        ],
+        "n": "3",
+        "i": "2",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1"
+        ],
+        "main::n": "3",
+        "main::i": "2",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": null,
+      "explanation": "Round 3 of the for loop starts because i < n is true."
+    },
+    {
+      "step": 16,
+      "line": 9,
+      "source_text": "scanf(\"%d\", &a[i]);",
+      "event_type": "input_read",
+      "name": "a[2]",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "2",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 3,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "function": "scanf",
+        "format": "%d",
+        "raw_input": "2",
+        "array_name": "a",
+        "index": 2,
+        "array_state": [
+          "3",
+          "1",
+          "2"
+        ]
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "n": "3",
+        "i": "2",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "2",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::a",
+      "explanation": "scanf reads 2 from the input and stores it in a[2]."
+    },
+    {
+      "step": 17,
+      "line": 8,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "2",
+      "new_value": "3",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 3,
+          "condition": "i < n",
+          "loop_id": "loop_8",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "n": "3",
+        "i": "3",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "3",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 2 to 3 by i++."
+    },
+    {
+      "step": 18,
+      "line": 8,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "loop_exit",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "total_iterations": 3,
+        "condition": "i < n",
+        "reason": "condition_false",
+        "loop_id": "loop_8"
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "n": "3",
+        "i": "3",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "3",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": null,
+      "explanation": "The for loop ends after 3 rounds because i < n became false."
+    },
+    {
+      "step": 19,
+      "line": 11,
+      "source_text": "for (i = 0; i < n - 1; i++) {",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "3",
+      "new_value": "0",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "expression": "i = 0"
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 3 to 0 by i = 0."
+    },
+    {
+      "step": 20,
+      "line": 11,
+      "source_text": "for (i = 0; i < n - 1; i++) {",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n - 1",
+          "loop_id": "loop_11",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 1,
+        "condition": "i < n - 1",
+        "result": true,
+        "loop_id": "loop_11"
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "?",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "?",
+        "main::temp": "?"
+      },
+      "variable_id": null,
+      "explanation": "Round 1 of the for loop starts because i < n - 1 is true."
+    },
+    {
+      "step": 21,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "variable_assignment",
+      "name": "j",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "0",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n - 1",
+          "loop_id": "loop_11",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "j = 0"
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "0",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "0",
+        "main::temp": "?"
+      },
+      "variable_id": "main::j",
+      "explanation": "j changes from ? to 0 by j = 0."
+    },
+    {
+      "step": 22,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 1,
+        "condition": "j < n - i - 1",
+        "result": true,
+        "loop_id": "loop_12"
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "0",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "0",
+        "main::temp": "?"
+      },
+      "variable_id": null,
+      "explanation": "Round 1 of the for loop starts because j < n - i - 1 is true."
+    },
+    {
+      "step": 23,
+      "line": 13,
+      "source_text": "if (a[j] > a[j + 1]) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": {
+          "construct": "if",
+          "taken": "then"
+        }
+      },
+      "details": {
+        "condition": "a[j] > a[j + 1]",
+        "result": true,
+        "branch_taken": "then",
+        "left_operand": "a[j]",
+        "right_operand": "a[j + 1]",
+        "operator": ">",
+        "left_value": "3",
+        "right_value": "1",
+        "left_index": 0,
+        "right_index": 1
+      },
+      "state_after": {
+        "a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "0",
+        "temp": "?"
+      },
+      "state_by_id": {
+        "main::a": [
+          "3",
+          "1",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "0",
+        "main::temp": "?"
+      },
+      "variable_id": null,
+      "explanation": "The condition a[j] > a[j + 1] is true, so the code inside the if runs."
+    },
+    {
+      "step": 24,
+      "line": 16,
+      "source_text": "a[j + 1] = temp;",
+      "event_type": "swap",
+      "name": "a",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": {
+          "construct": "if",
+          "taken": "then"
+        }
+      },
+      "details": {
+        "array_name": "a",
+        "index_a": 0,
+        "index_b": 1,
+        "array_state": [
+          "1",
+          "3",
+          "2"
+        ],
+        "value_a": "3",
+        "value_b": "1"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "3",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "0",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "3",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "0",
+        "main::temp": "3"
+      },
+      "variable_id": "main::a",
+      "explanation": "a[0] and a[1] are swapped: 3 and 1 trade places."
+    },
+    {
+      "step": 25,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "variable_assignment",
+      "name": "j",
+      "data_type": "int",
+      "previous_value": "0",
+      "new_value": "1",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "j++"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "3",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "3",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": "main::j",
+      "explanation": "j changes from 0 to 1 by j++."
+    },
+    {
+      "step": 26,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 2,
+        "condition": "j < n - i - 1",
+        "result": true,
+        "loop_id": "loop_12"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "3",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "3",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "Round 2 of the for loop starts because j < n - i - 1 is true."
+    },
+    {
+      "step": 27,
+      "line": 13,
+      "source_text": "if (a[j] > a[j + 1]) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": {
+          "construct": "if",
+          "taken": "then"
+        }
+      },
+      "details": {
+        "condition": "a[j] > a[j + 1]",
+        "result": true,
+        "branch_taken": "then",
+        "left_operand": "a[j]",
+        "right_operand": "a[j + 1]",
+        "operator": ">",
+        "left_value": "3",
+        "right_value": "2",
+        "left_index": 1,
+        "right_index": 2
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "3",
+          "2"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "3",
+          "2"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The condition a[j] > a[j + 1] is true, so the code inside the if runs."
+    },
+    {
+      "step": 28,
+      "line": 16,
+      "source_text": "a[j + 1] = temp;",
+      "event_type": "swap",
+      "name": "a",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": {
+          "construct": "if",
+          "taken": "then"
+        }
+      },
+      "details": {
+        "array_name": "a",
+        "index_a": 1,
+        "index_b": 2,
+        "array_state": [
+          "1",
+          "2",
+          "3"
+        ],
+        "value_a": "3",
+        "value_b": "2"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": "main::a",
+      "explanation": "a[1] and a[2] are swapped: 3 and 2 trade places."
+    },
+    {
+      "step": 29,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "variable_assignment",
+      "name": "j",
+      "data_type": "int",
+      "previous_value": "1",
+      "new_value": "2",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "j++"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "2",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "2",
+        "main::temp": "3"
+      },
+      "variable_id": "main::j",
+      "explanation": "j changes from 1 to 2 by j++."
+    },
+    {
+      "step": 30,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "loop_exit",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n - 1",
+          "loop_id": "loop_11",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "total_iterations": 2,
+        "condition": "j < n - i - 1",
+        "reason": "condition_false",
+        "loop_id": "loop_12"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "2",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "2",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The for loop ends after 2 rounds because j < n - i - 1 became false."
+    },
+    {
+      "step": 31,
+      "line": 11,
+      "source_text": "for (i = 0; i < n - 1; i++) {",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "0",
+      "new_value": "1",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n - 1",
+          "loop_id": "loop_11",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "2",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "2",
+        "main::temp": "3"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 0 to 1 by i++."
+    },
+    {
+      "step": 32,
+      "line": 11,
+      "source_text": "for (i = 0; i < n - 1; i++) {",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n - 1",
+          "loop_id": "loop_11",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 2,
+        "condition": "i < n - 1",
+        "result": true,
+        "loop_id": "loop_11"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "2",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "2",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "Round 2 of the for loop starts because i < n - 1 is true."
+    },
+    {
+      "step": 33,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "variable_assignment",
+      "name": "j",
+      "data_type": "int",
+      "previous_value": "2",
+      "new_value": "0",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n - 1",
+          "loop_id": "loop_11",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "j = 0"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "0",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "0",
+        "main::temp": "3"
+      },
+      "variable_id": "main::j",
+      "explanation": "j changes from 2 to 0 by j = 0."
+    },
+    {
+      "step": 34,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 1,
+        "condition": "j < n - i - 1",
+        "result": true,
+        "loop_id": "loop_12"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "0",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "0",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "Round 1 of the for loop starts because j < n - i - 1 is true."
+    },
+    {
+      "step": 35,
+      "line": 13,
+      "source_text": "if (a[j] > a[j + 1]) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": null
+      },
+      "details": {
+        "condition": "a[j] > a[j + 1]",
+        "result": false,
+        "branch_taken": "none",
+        "left_operand": "a[j]",
+        "right_operand": "a[j + 1]",
+        "operator": ">",
+        "left_value": "1",
+        "right_value": "2",
+        "left_index": 0,
+        "right_index": 1
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "0",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "0",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The condition a[j] > a[j + 1] is false, so the code inside the if is skipped."
+    },
+    {
+      "step": 36,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "variable_assignment",
+      "name": "j",
+      "data_type": "int",
+      "previous_value": "0",
+      "new_value": "1",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "j < n - i - 1",
+          "loop_id": "loop_12",
+          "parent_loop_id": "loop_11",
+          "nesting_level": 2
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "j++"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": "main::j",
+      "explanation": "j changes from 0 to 1 by j++."
+    },
+    {
+      "step": 37,
+      "line": 12,
+      "source_text": "for (j = 0; j < n - i - 1; j++) {",
+      "event_type": "loop_exit",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n - 1",
+          "loop_id": "loop_11",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "total_iterations": 1,
+        "condition": "j < n - i - 1",
+        "reason": "condition_false",
+        "loop_id": "loop_12"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The for loop ends after 1 round because j < n - i - 1 became false."
+    },
+    {
+      "step": 38,
+      "line": 11,
+      "source_text": "for (i = 0; i < n - 1; i++) {",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "1",
+      "new_value": "2",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n - 1",
+          "loop_id": "loop_11",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "2",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "2",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 1 to 2 by i++."
+    },
+    {
+      "step": 39,
+      "line": 11,
+      "source_text": "for (i = 0; i < n - 1; i++) {",
+      "event_type": "loop_exit",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "total_iterations": 2,
+        "condition": "i < n - 1",
+        "reason": "condition_false",
+        "loop_id": "loop_11"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "2",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "2",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The for loop ends after 2 rounds because i < n - 1 became false."
+    },
+    {
+      "step": 40,
+      "line": 21,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "2",
+      "new_value": "0",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "expression": "i = 0"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 2 to 0 by i = 0."
+    },
+    {
+      "step": 41,
+      "line": 21,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 1,
+        "condition": "i < n",
+        "result": true,
+        "loop_id": "loop_21"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "Round 1 of the for loop starts because i < n is true."
+    },
+    {
+      "step": 42,
+      "line": 22,
+      "source_text": "printf(\"%d \", a[i]);",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "text": "1 ",
+        "stdout_total": "1 "
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "0",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "0",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"1 \"."
+    },
+    {
+      "step": 43,
+      "line": 21,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "0",
+      "new_value": "1",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 1,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 0 to 1 by i++."
+    },
+    {
+      "step": 44,
+      "line": 21,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 2,
+        "condition": "i < n",
+        "result": true,
+        "loop_id": "loop_21"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "Round 2 of the for loop starts because i < n is true."
+    },
+    {
+      "step": 45,
+      "line": 22,
+      "source_text": "printf(\"%d \", a[i]);",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "text": "2 ",
+        "stdout_total": "1 2 "
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "1",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "1",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"2 \"."
+    },
+    {
+      "step": 46,
+      "line": 21,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "1",
+      "new_value": "2",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 2,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "2",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "2",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 1 to 2 by i++."
+    },
+    {
+      "step": 47,
+      "line": 21,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "loop_iteration",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 3,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "iteration": 3,
+        "condition": "i < n",
+        "result": true,
+        "loop_id": "loop_21"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "2",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "2",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "Round 3 of the for loop starts because i < n is true."
+    },
+    {
+      "step": 48,
+      "line": 22,
+      "source_text": "printf(\"%d \", a[i]);",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 3,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "text": "3 ",
+        "stdout_total": "1 2 3 "
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "2",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "2",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"3 \"."
+    },
+    {
+      "step": 49,
+      "line": 21,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "variable_assignment",
+      "name": "i",
+      "data_type": "int",
+      "previous_value": "2",
+      "new_value": "3",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": {
+          "kind": "for",
+          "iteration": 3,
+          "condition": "i < n",
+          "loop_id": "loop_21",
+          "parent_loop_id": null,
+          "nesting_level": 1
+        },
+        "branch": null
+      },
+      "details": {
+        "expression": "i++"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "3",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "3",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": "main::i",
+      "explanation": "i changes from 2 to 3 by i++."
+    },
+    {
+      "step": 50,
+      "line": 21,
+      "source_text": "for (i = 0; i < n; i++)",
+      "event_type": "loop_exit",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "loop_kind": "for",
+        "total_iterations": 3,
+        "condition": "i < n",
+        "reason": "condition_false",
+        "loop_id": "loop_21"
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "3",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "3",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The for loop ends after 3 rounds because i < n became false."
+    },
+    {
+      "step": 51,
+      "line": 24,
+      "source_text": "return 0;",
+      "event_type": "program_end",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "exit_code": 0
+      },
+      "state_after": {
+        "a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "n": "3",
+        "i": "3",
+        "j": "1",
+        "temp": "3"
+      },
+      "state_by_id": {
+        "main::a": [
+          "1",
+          "2",
+          "3"
+        ],
+        "main::n": "3",
+        "main::i": "3",
+        "main::j": "1",
+        "main::temp": "3"
+      },
+      "variable_id": null,
+      "explanation": "The program ends with exit code 0."
+    }
+  ]
+}

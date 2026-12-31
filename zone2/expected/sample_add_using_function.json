@@ -1,0 +1,520 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "program_name": "add_using_function",
+    "language": "C",
+    "source_lines": [
+      "#include <stdio.h>",
+      "",
+      "int add(int a, int b) {",
+      "    int result = a + b;",
+      "    return result;",
+      "}",
+      "",
+      "int main() {",
+      "    int x, y, total;",
+      "    scanf(\"%d %d\", &x, &y);",
+      "    total = add(x, y);",
+      "    printf(\"Sum = %d\", total);",
+      "    return 0;",
+      "}"
+    ],
+    "stdin": "3 4",
+    "total_events": 12,
+    "status": "completed",
+    "error_message": null,
+    "variables": [
+      {
+        "name": "a",
+        "data_type": "int",
+        "scope": "local",
+        "function": "add",
+        "declared_line": 3,
+        "variable_id": "add::a"
+      },
+      {
+        "name": "b",
+        "data_type": "int",
+        "scope": "local",
+        "function": "add",
+        "declared_line": 3,
+        "variable_id": "add::b"
+      },
+      {
+        "name": "result",
+        "data_type": "int",
+        "scope": "local",
+        "function": "add",
+        "declared_line": 4,
+        "variable_id": "add::result"
+      },
+      {
+        "name": "x",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 9,
+        "variable_id": "main::x"
+      },
+      {
+        "name": "y",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 9,
+        "variable_id": "main::y"
+      },
+      {
+        "name": "total",
+        "data_type": "int",
+        "scope": "local",
+        "function": "main",
+        "declared_line": 9,
+        "variable_id": "main::total"
+      }
+    ]
+  },
+  "events": [
+    {
+      "step": 1,
+      "line": 8,
+      "source_text": "int main() {",
+      "event_type": "program_start",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {},
+      "state_after": {},
+      "state_by_id": {},
+      "variable_id": null,
+      "explanation": "The program starts running at main."
+    },
+    {
+      "step": 2,
+      "line": 9,
+      "source_text": "int x, y, total;",
+      "event_type": "variable_declaration",
+      "name": "x",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "?",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": false
+      },
+      "state_after": {
+        "x": "?"
+      },
+      "state_by_id": {
+        "main::x": "?"
+      },
+      "variable_id": "main::x",
+      "explanation": "The variable x is declared as int (a whole number); it has no value yet, so it shows ?."
+    },
+    {
+      "step": 3,
+      "line": 9,
+      "source_text": "int x, y, total;",
+      "event_type": "variable_declaration",
+      "name": "y",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "?",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": false
+      },
+      "state_after": {
+        "x": "?",
+        "y": "?"
+      },
+      "state_by_id": {
+        "main::x": "?",
+        "main::y": "?"
+      },
+      "variable_id": "main::y",
+      "explanation": "The variable y is declared as int (a whole number); it has no value yet, so it shows ?."
+    },
+    {
+      "step": 4,
+      "line": 9,
+      "source_text": "int x, y, total;",
+      "event_type": "variable_declaration",
+      "name": "total",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "?",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": false
+      },
+      "state_after": {
+        "x": "?",
+        "y": "?",
+        "total": "?"
+      },
+      "state_by_id": {
+        "main::x": "?",
+        "main::y": "?",
+        "main::total": "?"
+      },
+      "variable_id": "main::total",
+      "explanation": "The variable total is declared as int (a whole number); it has no value yet, so it shows ?."
+    },
+    {
+      "step": 5,
+      "line": 10,
+      "source_text": "scanf(\"%d %d\", &x, &y);",
+      "event_type": "input_read",
+      "name": "x",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "3",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "function": "scanf",
+        "format": "%d %d",
+        "raw_input": "3 4"
+      },
+      "state_after": {
+        "x": "3",
+        "y": "?",
+        "total": "?"
+      },
+      "state_by_id": {
+        "main::x": "3",
+        "main::y": "?",
+        "main::total": "?"
+      },
+      "variable_id": "main::x",
+      "explanation": "scanf reads 3 from the input and stores it in x."
+    },
+    {
+      "step": 6,
+      "line": 10,
+      "source_text": "scanf(\"%d %d\", &x, &y);",
+      "event_type": "input_read",
+      "name": "y",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "4",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "function": "scanf",
+        "format": "%d %d",
+        "raw_input": "3 4"
+      },
+      "state_after": {
+        "x": "3",
+        "y": "4",
+        "total": "?"
+      },
+      "state_by_id": {
+        "main::x": "3",
+        "main::y": "4",
+        "main::total": "?"
+      },
+      "variable_id": "main::y",
+      "explanation": "scanf reads 4 from the input and stores it in y."
+    },
+    {
+      "step": 7,
+      "line": 11,
+      "source_text": "total = add(x, y);",
+      "event_type": "function_call",
+      "name": "add",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "add",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "add"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "add",
+        "caller": "main",
+        "arguments": [
+          {
+            "name": "a",
+            "value": "3"
+          },
+          {
+            "name": "b",
+            "value": "4"
+          }
+        ],
+        "call_id": "call_1"
+      },
+      "state_after": {
+        "x": "3",
+        "y": "4",
+        "total": "?",
+        "a": "3",
+        "b": "4"
+      },
+      "state_by_id": {
+        "main::x": "3",
+        "main::y": "4",
+        "main::total": "?",
+        "add::a": "3",
+        "add::b": "4"
+      },
+      "variable_id": null,
+      "explanation": "main calls the function add with a = 3, b = 4."
+    },
+    {
+      "step": 8,
+      "line": 4,
+      "source_text": "int result = a + b;",
+      "event_type": "variable_declaration",
+      "name": "result",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "7",
+      "context": {
+        "function": "add",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "add"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": true,
+        "expression": "a + b"
+      },
+      "state_after": {
+        "x": "3",
+        "y": "4",
+        "total": "?",
+        "a": "3",
+        "b": "4",
+        "result": "7"
+      },
+      "state_by_id": {
+        "main::x": "3",
+        "main::y": "4",
+        "main::total": "?",
+        "add::a": "3",
+        "add::b": "4",
+        "add::result": "7"
+      },
+      "variable_id": "add::result",
+      "explanation": "The variable result is declared as int (a whole number) with the value 7."
+    },
+    {
+      "step": 9,
+      "line": 5,
+      "source_text": "return result;",
+      "event_type": "function_return",
+      "name": "add",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "7",
+      "context": {
+        "function": "add",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "add"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "add",
+        "returned_to": "main",
+        "return_value": "7",
+        "locals_released": [
+          "a",
+          "b",
+          "result"
+        ],
+        "call_id": "call_1"
+      },
+      "state_after": {
+        "x": "3",
+        "y": "4",
+        "total": "?"
+      },
+      "state_by_id": {
+        "main::x": "3",
+        "main::y": "4",
+        "main::total": "?"
+      },
+      "variable_id": null,
+      "explanation": "The function add returns 7 to main."
+    },
+    {
+      "step": 10,
+      "line": 11,
+      "source_text": "total = add(x, y);",
+      "event_type": "variable_assignment",
+      "name": "total",
+      "data_type": "int",
+      "previous_value": "?",
+      "new_value": "7",
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "expression": "add(x, y)"
+      },
+      "state_after": {
+        "x": "3",
+        "y": "4",
+        "total": "7"
+      },
+      "state_by_id": {
+        "main::x": "3",
+        "main::y": "4",
+        "main::total": "7"
+      },
+      "variable_id": "main::total",
+      "explanation": "total changes from ? to 7 by add(x, y)."
+    },
+    {
+      "step": 11,
+      "line": 12,
+      "source_text": "printf(\"Sum = %d\", total);",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "text": "Sum = 7",
+        "stdout_total": "Sum = 7"
+      },
+      "state_after": {
+        "x": "3",
+        "y": "4",
+        "total": "7"
+      },
+      "state_by_id": {
+        "main::x": "3",
+        "main::y": "4",
+        "main::total": "7"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"Sum = 7\"."
+    },
+    {
+      "step": 12,
+      "line": 13,
+      "source_text": "return 0;",
+      "event_type": "program_end",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "exit_code": 0
+      },
+      "state_after": {
+        "x": "3",
+        "y": "4",
+        "total": "7"
+      },
+      "state_by_id": {
+        "main::x": "3",
+        "main::y": "4",
+        "main::total": "7"
+      },
+      "variable_id": null,
+      "explanation": "The program ends with exit code 0."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "print_1_to_n_dowhile", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "", "int main() {", "    int n, i = 1;", "    scanf(\"%d\", &n);", "", "    do {", "        printf(\"%d \", i);", "        i++;", "    } while (i <= n);", "", "    return 0;", "}"]},
+ "stdin": "3\n",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "symbol_table_print_1_to_n_dowhile.json",
+ "symbol_table": {"variables": [{"name": "i", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}, {"name": "n", "data_type": "int", "scope": "local", "function": "main", "declared_line": 4, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 3}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 3, "function": "main", "call_stack": ["main"], "variables": {"n": "-25936", "i": "32767"}, "stdout": ""},
+  {"step": 2, "line": 4, "function": "main", "call_stack": ["main"], "variables": {"n": "-25936", "i": "32767"}, "stdout": ""},
+  {"step": 3, "line": 5, "function": "main", "call_stack": ["main"], "variables": {"n": "-25936", "i": "1"}, "stdout": ""},
+  {"step": 4, "line": 8, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "1"}, "stdout": ""},
+  {"step": 5, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "1"}, "stdout": "1 "},
+  {"step": 6, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "2"}, "stdout": "1 "},
+  {"step": 7, "line": 8, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "2"}, "stdout": "1 "},
+  {"step": 8, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "2"}, "stdout": "1 2 "},
+  {"step": 9, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "3"}, "stdout": "1 2 "},
+  {"step": 10, "line": 8, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "3"}, "stdout": "1 2 "},
+  {"step": 11, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "3"}, "stdout": "1 2 3 "},
+  {"step": 12, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "4"}, "stdout": "1 2 3 "},
+  {"step": 13, "line": 12, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "4"}, "stdout": "1 2 3 "},
+  {"step": 14, "line": 13, "function": "main", "call_stack": ["main"], "variables": {"n": "3", "i": "4"}, "stdout": "1 2 3 "}
+ ],
+ "stdout_final": "1 2 3 ",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

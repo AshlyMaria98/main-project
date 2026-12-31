@@ -1,0 +1,23 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "copy_x", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "#include <string.h>", "", "int main() {", "    char a[20], b[20];", "    int r;", "", "    strcpy(a, \"abc\");", "    strcpy(b, a);", "    r = strcmp(a, b);", "    if (strcmp(a, \"abd\") < 0)", "        printf(\"less %d\", r);", "    else", "        printf(\"not less %d\", r);", "    return 0;", "}"]},
+ "stdin": "",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "symbol_table_copy_x.json",
+ "symbol_table": {"variables": [{"name": "a", "data_type": "char [20]", "scope": "local", "function": "main", "declared_line": 5, "is_parameter": false}, {"name": "b", "data_type": "char [20]", "scope": "local", "function": "main", "declared_line": 5, "is_parameter": false}, {"name": "r", "data_type": "int", "scope": "local", "function": "main", "declared_line": 6, "is_parameter": false}], "functions": [{"name": "main", "return_type": "int", "line": 4}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 4, "function": "main", "call_stack": ["main"], "variables": {"a": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "b": ["0", "0", "0", "0", "0", "0", "0", "0", "-32", "90", "-2", "-9", "-1", "127", "0", "0", "-80", "-102", "-1", "-1"], "r": "0"}, "stdout": ""},
+  {"step": 2, "line": 8, "function": "main", "call_stack": ["main"], "variables": {"a": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "b": ["0", "0", "0", "0", "0", "0", "0", "0", "-32", "90", "-2", "-9", "-1", "127", "0", "0", "-80", "-102", "-1", "-1"], "r": "0"}, "stdout": ""},
+  {"step": 3, "line": 9, "function": "main", "call_stack": ["main"], "variables": {"a": ["97", "98", "99", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "b": ["0", "0", "0", "0", "0", "0", "0", "0", "-32", "90", "-2", "-9", "-1", "127", "0", "0", "-80", "-102", "-1", "-1"], "r": "0"}, "stdout": ""},
+  {"step": 4, "line": 10, "function": "main", "call_stack": ["main"], "variables": {"a": ["97", "98", "99", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "b": ["97", "98", "99", "0", "0", "0", "0", "0", "-32", "90", "-2", "-9", "-1", "127", "0", "0", "-80", "-102", "-1", "-1"], "r": "0"}, "stdout": ""},
+  {"step": 5, "line": 11, "function": "main", "call_stack": ["main"], "variables": {"a": ["97", "98", "99", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "b": ["97", "98", "99", "0", "0", "0", "0", "0", "-32", "90", "-2", "-9", "-1", "127", "0", "0", "-80", "-102", "-1", "-1"], "r": "0"}, "stdout": ""},
+  {"step": 6, "line": 12, "function": "main", "call_stack": ["main"], "variables": {"a": ["97", "98", "99", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "b": ["97", "98", "99", "0", "0", "0", "0", "0", "-32", "90", "-2", "-9", "-1", "127", "0", "0", "-80", "-102", "-1", "-1"], "r": "0"}, "stdout": ""},
+  {"step": 7, "line": 15, "function": "main", "call_stack": ["main"], "variables": {"a": ["97", "98", "99", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "b": ["97", "98", "99", "0", "0", "0", "0", "0", "-32", "90", "-2", "-9", "-1", "127", "0", "0", "-80", "-102", "-1", "-1"], "r": "0"}, "stdout": "less 0"},
+  {"step": 8, "line": 16, "function": "main", "call_stack": ["main"], "variables": {"a": ["97", "98", "99", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "b": ["97", "98", "99", "0", "0", "0", "0", "0", "-32", "90", "-2", "-9", "-1", "127", "0", "0", "-80", "-102", "-1", "-1"], "r": "0"}, "stdout": "less 0"}
+ ],
+ "stdout_final": "less 0",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}

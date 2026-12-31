@@ -1,0 +1,1006 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "program_name": "stack_push_pop",
+    "language": "C",
+    "source_lines": [
+      "#include <stdio.h>",
+      "#define MAX 5",
+      "",
+      "int stack[MAX];",
+      "int top = -1;",
+      "",
+      "void push(int value) {",
+      "    if (top == MAX - 1) {",
+      "        printf(\"Stack overflow\\n\");",
+      "        return;",
+      "    }",
+      "    top++;",
+      "    stack[top] = value;",
+      "}",
+      "",
+      "int pop() {",
+      "    if (top == -1) {",
+      "        printf(\"Stack underflow\\n\");",
+      "        return -1;",
+      "    }",
+      "    int value = stack[top];",
+      "    top--;",
+      "    return value;",
+      "}",
+      "",
+      "int main() {",
+      "    push(10);",
+      "    push(20);",
+      "    printf(\"Popped: %d\\n\", pop());",
+      "    return 0;",
+      "}"
+    ],
+    "stdin": "",
+    "total_events": 18,
+    "status": "completed",
+    "error_message": null,
+    "variables": [
+      {
+        "name": "stack",
+        "data_type": "int[5]",
+        "scope": "global",
+        "function": null,
+        "declared_line": 4,
+        "variable_id": "global::stack"
+      },
+      {
+        "name": "top",
+        "data_type": "int",
+        "scope": "global",
+        "function": null,
+        "declared_line": 5,
+        "variable_id": "global::top"
+      },
+      {
+        "name": "value",
+        "data_type": "int",
+        "scope": "local",
+        "function": "push",
+        "declared_line": 7,
+        "variable_id": "push::value"
+      },
+      {
+        "name": "value",
+        "data_type": "int",
+        "scope": "local",
+        "function": "pop",
+        "declared_line": 21,
+        "variable_id": "pop::value"
+      }
+    ],
+    "structures": [
+      {
+        "name": "stack",
+        "kind": "stack",
+        "storage_array": "stack",
+        "element_type": "int",
+        "capacity": 5,
+        "top_variable": "top"
+      }
+    ]
+  },
+  "events": [
+    {
+      "step": 1,
+      "line": 26,
+      "source_text": "int main() {",
+      "event_type": "program_start",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {},
+      "state_after": {},
+      "state_by_id": {},
+      "variable_id": null,
+      "explanation": "The program starts running at main."
+    },
+    {
+      "step": 2,
+      "line": 4,
+      "source_text": "int stack[MAX];",
+      "event_type": "array_declaration",
+      "name": "stack",
+      "data_type": "int[5]",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "size": 5,
+        "array_state": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "initialized_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "state_after": {
+        "stack": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "state_by_id": {
+        "global::stack": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "variable_id": "global::stack",
+      "explanation": "The array stack is declared with room for 5 elements, numbered 0 to 4; all elements start as 0."
+    },
+    {
+      "step": 3,
+      "line": 5,
+      "source_text": "int top = -1;",
+      "event_type": "variable_declaration",
+      "name": "top",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "-1",
+      "context": {
+        "function": null,
+        "scope": "global",
+        "call_depth": 0,
+        "call_stack": [],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": true
+      },
+      "state_after": {
+        "stack": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "-1"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "-1"
+      },
+      "variable_id": "global::top",
+      "explanation": "The variable top is declared as int (a whole number) with the value -1."
+    },
+    {
+      "step": 4,
+      "line": 27,
+      "source_text": "push(10);",
+      "event_type": "function_call",
+      "name": "push",
+      "data_type": "void",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "push",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "push"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "push",
+        "caller": "main",
+        "arguments": [
+          {
+            "name": "value",
+            "value": "10"
+          }
+        ],
+        "call_id": "call_1"
+      },
+      "state_after": {
+        "stack": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "-1",
+        "value": "10"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "-1",
+        "push::value": "10"
+      },
+      "variable_id": null,
+      "explanation": "main calls the function push with value = 10."
+    },
+    {
+      "step": 5,
+      "line": 8,
+      "source_text": "if (top == MAX - 1) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "push",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "push"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "condition": "top == MAX - 1",
+        "result": false,
+        "branch_taken": "none",
+        "left_operand": "top",
+        "right_operand": "MAX - 1",
+        "operator": "==",
+        "left_value": "-1",
+        "right_value": "4",
+        "left_index": null,
+        "right_index": null
+      },
+      "state_after": {
+        "stack": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "-1",
+        "value": "10"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "-1",
+        "push::value": "10"
+      },
+      "variable_id": null,
+      "explanation": "The condition top == MAX - 1 is false, so the code inside the if is skipped."
+    },
+    {
+      "step": 6,
+      "line": 13,
+      "source_text": "stack[top] = value;",
+      "event_type": "stack_push",
+      "name": "stack",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "push",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "push"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "stack_name": "stack",
+        "value": "10",
+        "top_index": 0,
+        "capacity": 5,
+        "stack_state": [
+          "10"
+        ],
+        "success": true,
+        "error": null
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "0",
+        "value": "10"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "0",
+        "push::value": "10"
+      },
+      "variable_id": "global::stack",
+      "explanation": "10 is pushed onto the stack stack, which now holds 1 item."
+    },
+    {
+      "step": 7,
+      "line": 14,
+      "source_text": "}",
+      "event_type": "function_return",
+      "name": "push",
+      "data_type": "void",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "push",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "push"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "push",
+        "returned_to": "main",
+        "return_value": null,
+        "locals_released": [
+          "value"
+        ],
+        "call_id": "call_1"
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "0"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "0"
+      },
+      "variable_id": null,
+      "explanation": "The function push finishes and control goes back to main."
+    },
+    {
+      "step": 8,
+      "line": 28,
+      "source_text": "push(20);",
+      "event_type": "function_call",
+      "name": "push",
+      "data_type": "void",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "push",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "push"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "push",
+        "caller": "main",
+        "arguments": [
+          {
+            "name": "value",
+            "value": "20"
+          }
+        ],
+        "call_id": "call_2"
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "0",
+        "value": "20"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "0",
+        "push::value": "20"
+      },
+      "variable_id": null,
+      "explanation": "main calls the function push with value = 20."
+    },
+    {
+      "step": 9,
+      "line": 8,
+      "source_text": "if (top == MAX - 1) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "push",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "push"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "condition": "top == MAX - 1",
+        "result": false,
+        "branch_taken": "none",
+        "left_operand": "top",
+        "right_operand": "MAX - 1",
+        "operator": "==",
+        "left_value": "0",
+        "right_value": "4",
+        "left_index": null,
+        "right_index": null
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "0",
+        "value": "20"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "0",
+        "push::value": "20"
+      },
+      "variable_id": null,
+      "explanation": "The condition top == MAX - 1 is false, so the code inside the if is skipped."
+    },
+    {
+      "step": 10,
+      "line": 13,
+      "source_text": "stack[top] = value;",
+      "event_type": "stack_push",
+      "name": "stack",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "push",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "push"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "stack_name": "stack",
+        "value": "20",
+        "top_index": 1,
+        "capacity": 5,
+        "stack_state": [
+          "10",
+          "20"
+        ],
+        "success": true,
+        "error": null
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "1",
+        "value": "20"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "1",
+        "push::value": "20"
+      },
+      "variable_id": "global::stack",
+      "explanation": "20 is pushed onto the stack stack, which now holds 2 items."
+    },
+    {
+      "step": 11,
+      "line": 14,
+      "source_text": "}",
+      "event_type": "function_return",
+      "name": "push",
+      "data_type": "void",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "push",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "push"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "push",
+        "returned_to": "main",
+        "return_value": null,
+        "locals_released": [
+          "value"
+        ],
+        "call_id": "call_2"
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "1"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "1"
+      },
+      "variable_id": null,
+      "explanation": "The function push finishes and control goes back to main."
+    },
+    {
+      "step": 12,
+      "line": 29,
+      "source_text": "printf(\"Popped: %d\\n\", pop());",
+      "event_type": "function_call",
+      "name": "pop",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "pop",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "pop"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "pop",
+        "caller": "main",
+        "arguments": [],
+        "call_id": "call_3"
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "1"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "1"
+      },
+      "variable_id": null,
+      "explanation": "main calls the function pop with no arguments."
+    },
+    {
+      "step": 13,
+      "line": 17,
+      "source_text": "if (top == -1) {",
+      "event_type": "condition_check",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "pop",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "pop"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "condition": "top == -1",
+        "result": false,
+        "branch_taken": "none",
+        "left_operand": "top",
+        "right_operand": "-1",
+        "operator": "==",
+        "left_value": "1",
+        "right_value": "-1",
+        "left_index": null,
+        "right_index": null
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "1"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "1"
+      },
+      "variable_id": null,
+      "explanation": "The condition top == -1 is false, so the code inside the if is skipped."
+    },
+    {
+      "step": 14,
+      "line": 21,
+      "source_text": "int value = stack[top];",
+      "event_type": "variable_declaration",
+      "name": "value",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "20",
+      "context": {
+        "function": "pop",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "pop"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "initialized": true,
+        "expression": "stack[top]"
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "1",
+        "value": "20"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "1",
+        "pop::value": "20"
+      },
+      "variable_id": "pop::value",
+      "explanation": "The variable value is declared as int (a whole number) with the value 20."
+    },
+    {
+      "step": 15,
+      "line": 22,
+      "source_text": "top--;",
+      "event_type": "stack_pop",
+      "name": "stack",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "pop",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "pop"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "stack_name": "stack",
+        "value": "20",
+        "top_index": 0,
+        "capacity": 5,
+        "stack_state": [
+          "10"
+        ],
+        "success": true,
+        "error": null
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "0",
+        "value": "20"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "0",
+        "pop::value": "20"
+      },
+      "variable_id": "global::stack",
+      "explanation": "20 is popped from the top of the stack stack, which now holds 1 item."
+    },
+    {
+      "step": 16,
+      "line": 23,
+      "source_text": "return value;",
+      "event_type": "function_return",
+      "name": "pop",
+      "data_type": "int",
+      "previous_value": null,
+      "new_value": "20",
+      "context": {
+        "function": "pop",
+        "scope": "local",
+        "call_depth": 1,
+        "call_stack": [
+          "main",
+          "pop"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "callee": "pop",
+        "returned_to": "main",
+        "return_value": "20",
+        "locals_released": [
+          "value"
+        ],
+        "call_id": "call_3"
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "0"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "0"
+      },
+      "variable_id": null,
+      "explanation": "The function pop returns 20 to main."
+    },
+    {
+      "step": 17,
+      "line": 29,
+      "source_text": "printf(\"Popped: %d\\n\", pop());",
+      "event_type": "output",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "text": "Popped: 20\n",
+        "stdout_total": "Popped: 20\n"
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "0"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "0"
+      },
+      "variable_id": null,
+      "explanation": "The program prints \"Popped: 20\\n\"."
+    },
+    {
+      "step": 18,
+      "line": 30,
+      "source_text": "return 0;",
+      "event_type": "program_end",
+      "name": null,
+      "data_type": null,
+      "previous_value": null,
+      "new_value": null,
+      "context": {
+        "function": "main",
+        "scope": "local",
+        "call_depth": 0,
+        "call_stack": [
+          "main"
+        ],
+        "loop": null,
+        "branch": null
+      },
+      "details": {
+        "exit_code": 0
+      },
+      "state_after": {
+        "stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "top": "0"
+      },
+      "state_by_id": {
+        "global::stack": [
+          "10",
+          "20",
+          "0",
+          "0",
+          "0"
+        ],
+        "global::top": "0"
+      },
+      "variable_id": null,
+      "explanation": "The program ends with exit code 0."
+    }
+  ]
+}

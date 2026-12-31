@@ -1,0 +1,18 @@
+{
+ "schema_version": "1.0",
+ "program": {"name": "hello_world", "language": "C", "source_file": "program.c", "source_lines": ["#include <stdio.h>", "", "int main() {", "    printf(\"Hello World\");", "    return 0;", "}"]},
+ "stdin": "",
+ "ast_ref": "ast.json",
+ "symbol_table_ref": "sym_hello_world.json",
+ "symbol_table": {"variables": [], "functions": [{"name": "main", "return_type": "int", "line": 3}]},
+ "compile": {"compiler": "gcc", "flags": "-g -O0", "success": true, "messages": ""},
+ "steps": [
+  {"step": 1, "line": 4, "function": "main", "call_stack": ["main"], "variables": {}, "stdout": ""},
+  {"step": 2, "line": 5, "function": "main", "call_stack": ["main"], "variables": {}, "stdout": "Hello World"},
+  {"step": 3, "line": 6, "function": "main", "call_stack": ["main"], "variables": {}, "stdout": "Hello World"}
+ ],
+ "stdout_final": "Hello World",
+ "exit_code": 0,
+ "status": "completed",
+ "error_message": null
+}
